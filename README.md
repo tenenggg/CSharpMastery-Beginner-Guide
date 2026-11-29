@@ -60,7 +60,7 @@ Whether you are starting from zero or refreshing your understanding of C# syntax
 - **String Formatting**: String interpolation (`$""`) and composite formatting ([`stringFormattin/Program.cs`](stringFormattin/Program.cs)).
 - **Empty Strings**: Understanding `string.Empty` vs `""` ([`empty/Program.cs`](empty/Program.cs)).
 - **String Equals Function**: Comparing strings, case sensitivity, and ordinal comparisons ([`stringEqualsFunction/Program.cs`](stringEqualsFunction/Program.cs)).
-- **String Iteration**: Looping through characters in a string with indexers and `foreach` ([`StringIteration(looping)/Program.cs`](StringIteration(looping)/Program.cs)).
+- **String Iteration**: Looping through characters in a string with indexers and `foreach` ([`StringIteration(looping)/Program.cs`](StringIteration%28looping%29/Program.cs)).
 - **String IsNullOrEmpty**: Validating strings using `string.IsNullOrEmpty` and `IsNullOrWhiteSpace` ([`StringisNullorEmptyFunc/Program.cs`](StringisNullorEmptyFunc/Program.cs)).
 - **Exercise - Print String Reverse**: Reversing strings through loop iteration ([`exercise-printStringReverse/Program.cs`](exercise-printStringReverse/Program.cs)).
 - **Exercise - Password Checker**: Password validation rule checker ([`exercise-passwordChecker/Program.cs`](exercise-passwordChecker/Program.cs)).
@@ -85,7 +85,7 @@ Whether you are starting from zero or refreshing your understanding of C# syntax
 - **Optional Parameters**: Defining default argument values in method signatures ([`OptionalParameters/Program.cs`](OptionalParameters/Program.cs)).
 - **Named Parameters**: Calling methods using explicit parameter names ([`namedParameters/Program.cs`](namedParameters/Program.cs)).
 - **Out Parameters**: Returning multiple values from a method via `out` ([`outParameters/Program.cs`](outParameters/Program.cs)).
-- **Out Parameter (Simpler)**: Modern simplified `out` variable declaration syntax ([`outParameter(SIMPLER)/Program.cs`](outParameter(SIMPLER)/Program.cs)).
+- **Out Parameter (Simpler)**: Modern simplified `out` variable declaration syntax ([`outParameter(SIMPLER)/Program.cs`](outParameter%28SIMPLER%29/Program.cs)).
 - **Reference Parameters**: Passing variables by reference using `ref` ([`referenceParameter/Program.cs`](referenceParameter/Program.cs)).
 - **Exercise - Area of Triangle**: Method calculation exercise ([`exercise-areaOftriangle/Program.cs`](exercise-areaOftriangle/Program.cs)).
 - **Exercise - Sum of Int Array**: Computing totals from integer arrays using methods ([`exercise-sumOfIntArray/Program.cs`](exercise-sumOfIntArray/Program.cs)).
@@ -98,11 +98,25 @@ Whether you are starting from zero or refreshing your understanding of C# syntax
 - **Debugging**: Breakpoints, call stacks, and inspecting local variables ([`Debugging/Program.cs`](Debugging/Program.cs)).
 - **Debugging 2**: Advanced step-through debugging and watches ([`debugging2/Program.cs`](debugging2/Program.cs)).
 
-### 8. Structures & Object-Oriented Programming (OOP)
+### 8. Object-Oriented Programming (OOP) - Classes & Encapsulation
 - **Structures**: Value-type data containers with `struct` ([`structures/Program.cs`](structures/Program.cs)).
 - **Classes**: Blueprint fundamentals, reference types, and object instantiation ([`classes/Program.cs`](classes/Program.cs)).
 - **Class Functions (Methods)**: Encapsulating behavior inside classes ([`ClassFunctions/Program.cs`](ClassFunctions/Program.cs)).
 - **Class Functions 2**: Method parameters and object interactions ([`ClassFunctions2/Program.cs`](ClassFunctions2/Program.cs)).
-- **Class Fields**: Member variables, access modifiers, and encapsulation ([`ClassFields/Program.cs`](ClassFields/Program.cs)).
+- **Class Fields**: Member variables, default values, and encapsulation ([`ClassFields/Program.cs`](ClassFields/Program.cs)).
 - **Class Properties & Scope**: Getters, setters, auto-implemented properties, backing fields, and variable scope ([`classVariable&Function'sScope/Program.cs`](classVariable%26Function'sScope/Program.cs)).
 - **ToString() Override**: Overriding `object.ToString()` for custom object representations ([`ClassToStringFuncOverride/Program.cs`](ClassToStringFuncOverride/Program.cs)).
+- **Class Constructors**: Default constructors, parameterized constructors, and constructor chaining with `: this(...)` ([`ClassConstructors/Program.cs`](ClassConstructors/Program.cs)).
+- **Access Modifiers**: Visibility and access control with `public`, `private`, `protected`, and `internal` ([`accessModifiers/Program.cs`](accessModifiers/Program.cs)).
+
+### 9. Advanced OOP - Inheritance, Polymorphism & Abstraction
+- **Inheritance Basics**: Establishing base/parent and derived/child class hierarchies with `: BaseClass` ([`inheritanceBasics/Program.cs`](inheritanceBasics/Program.cs)).
+- **The Base Keyword**: Calling base constructors (`: base(...)`) and reusing base members (`base.Method()`) ([`baseKeyword/Program.cs`](baseKeyword/Program.cs)).
+- **Virtual & Override**: Runtime method overriding with `virtual` in the base class and `override` in derived classes ([`virtualOverride/Program.cs`](virtualOverride/Program.cs)).
+- **Method Overloading**: Compile-time polymorphism with multiple method signatures differing by parameter count, type, or order ([`methodOverloading/Program.cs`](methodOverloading/Program.cs)).
+- **Polymorphism**: Dynamic dispatch using base class references pointing to derived class objects ([`polymorphism/Program.cs`](polymorphism/Program.cs)).
+- **Abstract Classes & Methods**: Enforcing contracts and blueprints with `abstract class` and `abstract` members ([`abstractClass/Program.cs`](abstractClass/Program.cs)).
+- **Sealed Classes & Method Hiding**: Restricting inheritance/overrides with `sealed` and hiding base methods with `new` ([`sealedAndMethodHiding/Program.cs`](sealedAndMethodHiding/Program.cs)).
+- **Upcasting & Downcasting**: Safe type casting, type inspection with `is`, and non-throwing casting with `as` ([`upcastDowncast/Program.cs`](upcastDowncast/Program.cs)).
+- **Static Members**: Shared class-level state and utility logic using `static` variables, methods, and classes ([`staticMembers/Program.cs`](staticMembers/Program.cs)).
+- **Exercise - Employee Salary Payroll**: Capstone OOP project featuring an abstract `Employee` class, role-specific salary calculations, ToString overrides, and polymorphic collection processing ([`exercise-employeeSalary/Program.cs`](exercise-employeeSalary/Program.cs)).

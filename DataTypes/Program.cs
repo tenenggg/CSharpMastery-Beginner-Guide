@@ -9,7 +9,7 @@ namespace DataTypes
     internal class Program
     {
         static void Main(string[] args)
-        {
+        {   
 
             Console.WriteLine("HELLO WORLD");
             Console.WriteLine("\n");
@@ -115,8 +115,6 @@ namespace DataTypes
 
             //  dont need L, D, F, M suffixes when converting from string to numeric data types using Convert class methods,
             //  because the methods will automatically convert the string to the appropriate numeric data type based on the method used.
-
-
 
 
 

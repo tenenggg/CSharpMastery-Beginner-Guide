@@ -39,6 +39,13 @@ namespace consoleInputOutput
 
 
 
+            // as this now involved input from user, it will use Console.Readline()
+            // Console.ReadLine() always returns a string (text), not a number, even if the user types 25.
+            // Assigning it to int age doesn't convert it automatically in C#
+            // so Convert.ToInt32() turns "25" into 25 so you can use it as a real number.
+
+            // but if there's no input involved then convert isnt needed as there's no readline invovled too
+
         }
     }
 } 

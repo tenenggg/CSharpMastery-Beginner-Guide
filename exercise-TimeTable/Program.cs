@@ -12,14 +12,26 @@ namespace exercise_TimeTable
         {
 
             Console.Write("Enter the number that you wanna multiply with from 1 to 10 : ");
-            int timetableNumber = Convert.ToInt32(Console.ReadLine());                                              //since readline can only read string
+            string timetableNumber = Console.ReadLine();
+
+            int.TryParse(timetableNumber, out int ConvertedtimetableNumber);                       // instead of converttoint32, we use tryparse, cause if not it will easily crash for wrong input
+
+            //  and if we wanna show the wrong we can add if statements
+
+            // by assigning the tryparse to a variable(result in bool) and goes through if statements to show the error
+
+            // if (tryparse variable = false){
+            //   Console.WriteLine("wrong format input "); }
+
+
+
 
 
             for (int i=1; i <=10; i++)
             {
-                int result = timetableNumber * i;
+                int result = ConvertedtimetableNumber * i;
 
-                Console.WriteLine("{0} x {1} = {2}", i , timetableNumber,result );
+                Console.WriteLine("{0} x {1} = {2}", i , ConvertedtimetableNumber, result );
 
             }
 

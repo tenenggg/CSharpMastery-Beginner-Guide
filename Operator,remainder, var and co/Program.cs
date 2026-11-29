@@ -108,6 +108,8 @@ namespace Operator_remainder__var_and_co
             // examples of when to use a var is like when you assigning a name, which obviously will be a string, or when you are assigning a number, which obviously will be an int or double, and so on.
             // but using too much var will makes it harder to read the code
 
+            // also compile time comes before runtime and better to just use explicit data type for starters : int,string, float
+
 
 
 

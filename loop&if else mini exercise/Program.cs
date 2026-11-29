@@ -13,7 +13,7 @@ namespace loop_if_else_mini_exercise
 
 
             int answer = 1;          // int need to be initialize, because we use it immediately after this in conditions,  if not it will be error
-            int actualAnswer = 0;    // also we need to put other value since it will be compared and doesnt matter what cause it will change after user input
+           
            
 
             Console.Write("enter the first number : ");
@@ -23,16 +23,13 @@ namespace loop_if_else_mini_exercise
             int number2 = Convert.ToInt32(Console.ReadLine());
 
 
+            int actualAnswer = number1 * number2;
 
             while( answer != actualAnswer)
             {
                
-
-                actualAnswer = number1 * number2;
-
-
                 Console.Write("enter the multiply of both 2 number : ");
-                answer = Convert.ToInt32(Console.ReadLine());
+                answer = Convert.ToInt32(Console.ReadLine());                           // determine whether it loops or not
 
 
                 if (actualAnswer != answer)
@@ -47,6 +44,34 @@ namespace loop_if_else_mini_exercise
             // in for loop it will be " for (int i = 0; answer != actualAnswer; i++) "
             // also in while loop we can't directly declare, assign  a variable like for loop
             // but still can do expressions like operators, comparisons and method calls.
+
+
+
+            /* uncomment to try
+             
+              
+                Console.WriteLine(" enter the number of loop u want:  ");
+                int times = Convert.ToInt32(Console.ReadLine());
+
+
+                string [] texts = new string[times];
+        
+                for (int i = 0 ; i < times; i++){
+
+                    Console.WriteLine($" what text for number {i} : ");
+                    texts[i] = Console.ReadLine();
+            
+                } 
+
+
+                foreach (string  x in texts){
+
+                    Console.WriteLine($" the text is {x} ");
+
+            
+                }
+
+            */
 
 
         }

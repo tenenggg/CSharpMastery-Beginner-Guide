@@ -71,9 +71,36 @@ namespace loop
                     Console.WriteLine("\n" + " " + arrayvalue);                             // so the downside is you can't control the specific
                 }
 
+                       
+                        
+                        string[] colors = { "red", "green", "blue" };                      // uncomment this to see it be done
+                       
+                        int index = 0;                                                   
+                        foreach (string color in colors)                         
+                        {
+                            Console.WriteLine($"{index}: {color}");
+                            index++;
+                        }
+
+
+
+
+
 
 
              */
+
+
+
+
+
+
+
+
+
+            // foreach, in are best when you already have a collection (like an array or list) and want to step through its existing items or keys.
+
+            // Traditional for, while, and do...while loops are much better for user input or when you do not know the items or count ahead of time.
 
         }
     }

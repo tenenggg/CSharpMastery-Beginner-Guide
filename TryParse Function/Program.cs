@@ -19,8 +19,8 @@ namespace TryParse_Function
             // thats why we make it to ifs statement because you wouldn know whether the value is true or false 
 
             //  so tryparse is like a bool that return true or false, if you dont believe me , try printing the statement itself
-            //  or assign the statement tryparse to a variable and print it
-
+            //  or assign the statement tryparse to a variable and print it or make it if condition
+            
 
             bool success = true;
 
@@ -29,7 +29,10 @@ namespace TryParse_Function
                 Console.Write("Enter a number not a string : ");
                 string num = Console.ReadLine();
 
-                if (int.TryParse(num, out int resultNum)){               // the format of tryparse (input, out int result)
+
+
+
+                if (int.TryParse(num, out int resultNum)){               // the format of tryparse (input, out int result) you can also declare early so no need to declare here anymore, here we tried to convert it, and if failed it will go to else
 
                     success = false;                                        // to stop the loop
                     Console.WriteLine(resultNum);
@@ -38,11 +41,17 @@ namespace TryParse_Function
 
                 else
                 {
-                    Console.WriteLine(resultNum);                                // 0 because 0 is a default int value
+                    Console.WriteLine(resultNum);                                // 0 display here because 0 is a default int value
                     Console.WriteLine("incorrect format and fail to convert");
                 }
             }
 
+             
+
+
+            // in tryparse, you can also not put if else statements conditions or just put if for wrong conditions, depends on you, but we put here to display it clearly
+            // and if we were to do it in a loop, like above, we need to put above if and else or else it doesnt work
+            // we can also put the tryparse outside of the if statment and assign it to a variable instead
         }
     }
 }
