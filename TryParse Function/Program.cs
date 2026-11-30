@@ -11,7 +11,7 @@ namespace TryParse_Function
         static void Main(string[] args)
         {
 
-            // tryparse is a function/method to convert string to int like Convert.ToInt32 
+            // tryparse is a function/method to convert string to int like Convert.ToInt32 ,                            can also other than int, which u need to change the first word double.tryparse  
             // but the difference is it attempt the conversion and reports success or failure
             // instead of throwing exception and crashing like other method Convert.Toint32
 
@@ -52,6 +52,10 @@ namespace TryParse_Function
             // in tryparse, you can also not put if else statements conditions or just put if for wrong conditions, depends on you, but we put here to display it clearly
             // and if we were to do it in a loop, like above, we need to put above if and else or else it doesnt work
             // we can also put the tryparse outside of the if statment and assign it to a variable instead
+
+
+
+            
         }
     }
 }
