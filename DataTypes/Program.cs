@@ -137,6 +137,24 @@ namespace DataTypes
             // but string, int, double and etc is also keywords its just that its specific to their own data type
             // because var can be anything as when u declare it, it will read the source of that data assign to var, and declare what it is
             // so you can use var  to be flexible , and use data type when u are sure of that variable data type
+
+
+
+
+
+
+            /*
+            
+                int a = 10
+
+                Code piece	                Term	                        What it means
+                -----------------------------------------------------------------------------------------------------------------------
+                int	                        Data type & Keyword	            Reserved C# word specifying a 32-bit signed integer
+                a	                        Identifier	                    Storage location's name that u chose
+                a                       	Variable            	        The named storage location that holds a value
+                10	                        Literal (value)	                Concrete value assigned to the variable
+
+            */
         }
     }
 }

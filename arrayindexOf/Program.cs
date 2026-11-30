@@ -25,15 +25,21 @@ namespace arrayindexOf
 
             /*    array method ways
 
+
+
             int position = Array.IndexOf(numbers, searchNum);                                      // Array.IndexOf( array name , value of array searched, start index, end index )                                         
 
             if (position > 0 &&  position < numbers.Length)                                        // the position could be 0,1,2,3,4,5, if not error 
             {
                 Console.WriteLine($" the position for number {searchNum} is {position+1} ");
             }
-
+             
             else
                 Console.WriteLine($" invalid number ");
+
+
+            // Array.Index0f will return -1 if it doesnt find the searched number
+
             */
 
 
@@ -53,7 +59,7 @@ namespace arrayindexOf
                     
             }
             
-            if (foundNum == true) 
+            if (foundNum == true)   
                 Console.WriteLine($" The position for the number {searchNum} is {position} ");
 
             else

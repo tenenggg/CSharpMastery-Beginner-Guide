@@ -24,8 +24,8 @@ namespace OptionalParameters
         }
 
 
-        static int Add(int a, int b = default)       // same, you can either use default or [optional] int b , but for [optional] it will need for you to use import
-        {                                            // or just ==  to the dfault value of that data type if you knew
+        static int Add(int a, int b = default)       // since b isnt passed by main, it will default to default value which is 0
+        {                                            // or just == 0, which to the default value of that data type if you knew, like 0 for int
                                                      // just use default easier
             return a + b;
         }

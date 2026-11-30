@@ -36,7 +36,7 @@ namespace exercises_odd_evenNumberSplit
             // usually for if else we can just use conditional operator (condition)?(true):(false)
             // but in this case we need to assign it to a variable, so we cant
 
-             foreach(var x in odd)
+             foreach(int x in odd)
             {
                 Console.Write($" {x} ");
             }
@@ -45,7 +45,7 @@ namespace exercises_odd_evenNumberSplit
             Console.WriteLine();
 
 
-            foreach (var x in even)
+            foreach (int x in even)
             {
                 Console.Write($" {x} ");
             }

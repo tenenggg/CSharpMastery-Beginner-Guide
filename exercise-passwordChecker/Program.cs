@@ -18,10 +18,10 @@ namespace exercise_passwordChecker
             string password2 = Console.ReadLine();
 
 
-            if ((!string.IsNullOrEmpty(password1)) && (!string.IsNullOrEmpty(password2)))
+            if ((!string.IsNullOrEmpty(password1)) && (!string.IsNullOrEmpty(password2)))             // checking whether both password is null or empty
             {
 
-                if (password1.Equals(password2))
+                if (password1.Equals(password2))                                                      // checking whether both password are match 
                     Console.WriteLine("Password Match");
 
 

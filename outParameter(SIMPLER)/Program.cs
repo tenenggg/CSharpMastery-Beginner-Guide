@@ -11,16 +11,18 @@ namespace outParameter_SIMPLER_
         static void Main(string[] args)
         {
 
-            int num = 10;
-            changenumusingOut(out num);              // not (out int num) because we already declared
+            int num2;                                 // int num;  can also declare first if u dont wanna do inline declaration
 
 
-            Console.WriteLine(num);                  // the value now changes because we using void function that have out
+            changenumusingOut(out num2);              // or inline: ChangeNumUsingOut(out int num2);
+            Console.WriteLine(num2);                  // display what value it receive at the void function     
         }
 
         static void changenumusingOut(out int num)
         {
-            num = 20;
+             // Console.Write(num)                          // try uncomment and u see compile error
+             num = 20;                                      // for out parameter, assignation is a MUST (on every code path), if not it will be error, and it must before u display it
+            Console.WriteLine(num);           
         }
     }
 }

@@ -20,13 +20,17 @@ namespace arrayclearing
 
 
             
-            
-            // Array.Clear(numbers, 0, numbers.Length );               if u were to use arra method, this is the easiest one and below are the manual one
+                
+            // Array.Clear(numbers, 0, numbers.Length );                // if u were to use array method, this is the easiest one and below are the manual one
 
-            // it has 3 arguments which is ( arrayname   , index to start clear   ,  clear until where) 
-            //                                              can change indexes and length to your specific needs
+            // it has 3 arguments which is                     ( arrayname   , index to start clear   ,  clear until where) 
+            //                                                  can change indexes and length to your specific needs
+            // try uncomment the line above to see
+
             
 
+
+            // manual method
             for (int i = 0; i < numbers.Length; i++)            
             { 
                 numbers[i] = default;                                  // can be default or 0 since int default value is 0

@@ -9,7 +9,7 @@ namespace outParameters
     internal class Program
     {
         static void Main(string[] args)
-        {
+        {   
 
             List<string> shoppingList = new List<string>
             {
@@ -22,7 +22,8 @@ namespace outParameters
 
 
 
-            Console.WriteLine(FindInList("Milk", shoppingList, out int x));       // just like tryparse method, user input, data input and also get output
+            Console.WriteLine(FindInList("Milk", shoppingList, out int x));       // just like tryparse method, user input, data input and also get output,
+                                                                                  // which that out put is the position in this case
             Console.WriteLine(x);                                                 // call the value of x that was set by out parameter
             Console.WriteLine("\n");
 
@@ -39,7 +40,7 @@ namespace outParameters
 
 
             // 2. void return (everything comes back through out)
-            FindVoid("milk", shoppingList, out int c, out bool ok);
+            FindVoid("milk", shoppingList, out int c, out bool ok);                // you can also return 2 
             Console.WriteLine(ok + ", " + c);                                     // True, 1
 
         }
@@ -108,7 +109,19 @@ namespace outParameters
 
     }
 
+    /*
 
-    // NOTE: Choose the return type based on the main answer you want: bool for yes/no (success check), int for a number/position, string for the actual item.
-    // Use out when you need an extra value back besides the return, like bool + position (TryParse pattern).
+
+            NOTES :
+            Choose the return type based on the main answer you want: bool for yes/no (success check), int for a number/position, string for the actual item.
+            Use out when you need an extra value back besides the return, like bool + position (TryParse pattern).
+
+            
+            Use a return function instead of void function + out 
+            because it gives you cleaner calls and codes, easier to read, 
+            and clearly shows that the method's job is to produce a value rather than just perform an action.
+
+
+
+    */
 }

@@ -10,11 +10,24 @@ namespace returnTypeFunctions
     {
         static void Main(string[] args)
         {
-              
-            Console.Title = ReturnName();               // change the console terminal name
-            PrintIntroduction();
-            Console.ReadLine();                         // keep this is if u wanna see the console change names 
 
+            // in returnType functions we can't return Console.Write
+            // because console write actually returns void, so when ur return type function received void value
+            // and tried to return into any data type like string or int   it will trigger error " cannot convert type 'void' to that data type"
+
+
+
+
+              
+            Console.Title = ReturnName();               // Console.Title is method to change the console terminal name.
+                                                        // assigning the function return values to the new console terminal name
+                                                        // which the function return string "Imam"
+
+
+            PrintIntroduction();
+            
+            
+            
 
 
 
@@ -28,7 +41,7 @@ namespace returnTypeFunctions
             }
 
 
-            foreach ( var x in numbers)
+            foreach ( int x in numbers)
             {
                 Console.Write($" {x} ");
             }
@@ -43,11 +56,8 @@ namespace returnTypeFunctions
             return "Imam";
         }
 
-        static int ReturnAge()
-        {
-            return 23;
-        }
 
+       
 
         static void PrintIntroduction()
         {
@@ -58,6 +68,13 @@ namespace returnTypeFunctions
         }
 
 
+        static int ReturnAge()
+        {
+            return 23;
+        }
+
+
+
         static int ReturnNumberFromConsole()
         {
             Console.Write(" Enter a number: ");
@@ -66,8 +83,8 @@ namespace returnTypeFunctions
         }
 
 
-        //   you can also return array like this in a function      "  return new int[] { 1,2,3 };     instead of assigning the array to a variable and retrun it,
-        //   and call the function and assign it to a new variable at main 
+        //   you can also return array like this in a function        return new int[] { 1,2,3 };     instead of assigning the array to a variable and return it,
+        //                                                                                            and call the function and assign it to a new variable at main 
 
 
 
@@ -82,6 +99,15 @@ namespace returnTypeFunctions
             an example is the function PrintIntroduction (), u can separate it to 3 function actually, which is for name, age and output
             and i did that, which i call other functions to get the name and age
             if not, in the future, if you bundled up all of it into 1 functions, you can't get the name and age only
+
+
+
+
+
+            void functions (Do something)  : Use when the method just performs an action (printing, saving, updating state) and the caller doesn't need any result back.
+            Return type (Give something)   : Use when the method calculates, fetches, or checks something that the caller needs to store, print, or use in later logic.
+            Rule of thumb                  : If the next line of code needs an answer from the method, use a return type; otherwise, use void.
+
 
         */
     }

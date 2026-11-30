@@ -17,7 +17,7 @@ namespace reversearray
             };
 
             
-            Array.Reverse(numbers);                                     
+            Array.Reverse(numbers);                                 // the easiest method          
 
 
             foreach (int x in numbers)
@@ -37,7 +37,7 @@ namespace reversearray
 
 
 
-                    for (int i = numbers.Length-1; i >= 0; i--)                  // right now the sequence is from 4-0
+                    for (int i = numbers.Length-1; i >= 0; i--)                  // right now the sequence is from 4-0 ,  but number2 will have sequence from 0 to 4
                     {
                         numbers2[y] = numbers[i];                                // numbers 2 start from 0(y) - 4, and numbers from 4-0
                         y++; 

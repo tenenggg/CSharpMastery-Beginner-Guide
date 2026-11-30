@@ -23,6 +23,21 @@ namespace namedParameters
 
         }
 
+        // address : addressInput  this is actually means "put addressInput into the address parameter"
+        // which the name on the left(address) must match the function parameters that u declared
+        // while the name on the right(addressInput) must match the main() variable type 
+
+        // so it can also be
+        /*
+            PrintDetails(
+            address: addressInput,              // variable from Main() -> matches `string address`
+            name: "Imam",                       // literal string -> matches `string name`
+            age: 20 + 3                         // expression -> matches `int age`
+            );
+
+        */
+
+
 
         static void PrintDetails( string name, int age, string address)
         {
