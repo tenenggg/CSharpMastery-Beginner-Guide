@@ -26,16 +26,25 @@ namespace StringIteration_looping_
             {
 
                 Console.Write(message[i]);
-                Thread.Sleep(100);                     // kinda like animation that runs in milisecond, so 250 milisecond
+                Thread.Sleep(100);                     // kinda like animation that runs in milisecond, so 250 milisecond, this one needed the import system.threading to be used
                 
             }
 
             Console.WriteLine();
-            Console.WriteLine(message.Contains("o"));
 
 
 
 
+            // some of the ways to checks if the string contains something
+
+            // Checking the whole string (Contains)
+            Console.WriteLine(message.Contains("o"));           // display true, since the string does contains o
+
+
+
+
+
+            // Looping through each char (Equals or ==)
             bool containW = false;
 
             for (int i = 0; i < message.Length; i++)          

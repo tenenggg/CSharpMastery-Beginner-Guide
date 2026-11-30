@@ -23,7 +23,7 @@ namespace StringisNullorEmptyFunc
 
             /*if (input != "")                                                           // empty string means it still holds value but a value of empty string
                 Console.WriteLine(" your input is not an empty string");
-            if (!input.Equals(""))                                                       // same, if not will print outputm but not checks whether its null or not
+            if (!input.Equals(""))                                                       // same, if not,  will print output but not checks whether its null or not, so it will only check if its empty
                 Console.WriteLine(" your input is not an empty string ");
             */
 
@@ -36,7 +36,7 @@ namespace StringisNullorEmptyFunc
 
                 if (input.Equals("Imam"))
                 {
-                    Console.WriteLine("Correct");
+                    Console.WriteLine("your input is Imam !");
                 }
 
                 

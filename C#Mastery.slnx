@@ -52,6 +52,7 @@
   <Project Path="reversearray/reversearray.csproj" Id="8605f50d-771a-4f6e-b0f5-f9f010b29474" />
   <Project Path="sealedAndMethodHiding/sealedAndMethodHiding.csproj" Id="2734a73c-20b0-4737-b20b-b471aa81ace1" />
   <Project Path="staticMembers/staticMembers.csproj" Id="936a6557-5320-453e-9622-6fc28960834a" />
+  <Project Path="String and Char Notes/String and Char Notes.csproj" Id="5082c507-bcb5-41ec-ac90-9ff8fb67c811" />
   <Project Path="stringEqualsFunction/stringEqualsFunction.csproj" Id="8b456656-4bc0-4d5e-b731-18587f410ae7" />
   <Project Path="stringFormattin/stringFormatting.csproj" Id="8826fe6f-172b-442b-89d6-54d0ef40fff2" />
   <Project Path="StringisNullorEmptyFunc/StringisNullorEmptyFunc.csproj" Id="722924ea-9162-4198-ba3d-30b45ad1e114" />
