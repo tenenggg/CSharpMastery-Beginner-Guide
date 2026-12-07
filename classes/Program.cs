@@ -1,4 +1,4 @@
-﻿using System;
+﻿    using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -84,8 +84,9 @@ namespace classes
 
         static void Main(string[] args)
         {
-            Person person = new Person("aba", 23);      // to insert value to class  you can chose to put name,or age or both or not 
-                                                        // if it is struct, you can still have multiple constructors, 
+            Person person = new Person("aba", 23);      // to insert value to class  you can chose to put name,or age or both or not,
+                                                        // but if we dont create the constructor for each one of the data, we can't insert only 1 data at a time
+                                                        // if it is struct, you can still have multiple constructors, but
                                                         // every constructor must assign all the fields, look above for examples
 
             // person = new Person();                   // assigning again creates a new object, and person now points to it.
@@ -113,7 +114,7 @@ namespace classes
         }
 
 
-        // struct = value type (copied on assignment), good for small simple data like a point or coordinate
-        // class = reference type (shared on assignment), supports inheritance, good for bigger or more complex objects
+        // struct = value type (the object's value itself is copied on assignment), good for small simple data like a point or coordinate
+        // class = reference type (the object's reference is copied on assignment), supports inheritance, good for bigger or more complex objects
     }
 }

@@ -23,7 +23,7 @@ namespace customTryParse
                 Console.WriteLine("yey");
             }
 
-            else
+            else                                                                 // jumps here if the tryparse function encounters catch, which is wrong datatype entered
             {
                 Console.WriteLine("oh no");
             }
@@ -68,7 +68,7 @@ namespace customTryParse
               Console.Write("enter a number : ");
               int num = Convert.ToInt32(Console.ReadLine());
               success = true;
-          }
+          } 
 
           catch (FormatException e)
           {

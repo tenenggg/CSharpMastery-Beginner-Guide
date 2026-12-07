@@ -46,9 +46,11 @@ namespace Dictionary
 
             }
 
-            
+
             //  KeyValuePair <int,string> variable is the format to grab one entry of a time, a single key and pair value (NOT THE WHOLE COLLECTION OF DICTIONARY)
             //  and assigning a single dictionary key and pair value  at a time by using elementat(i)    (dictionaryVariable.ElementAt(i))
+            //  realise why foreach didnt need elementat? because foreach automatically steps through the dictionary one KeyValuePair at a time for you,
+            //  whereas a for loop only gives you a number (i = 0, 1, 2...) and needs ElementAt(i) to fetch the item at that index.
 
 
 
@@ -73,7 +75,7 @@ namespace Dictionary
 
 
 
-                if (teachers.TryGetValue("Math", out string teacher))           // trygetvalue is similar to tryparse  .trygetvalue(input, output)
+                if (teachers.TryGetValue("Math", out string teacher))           // trygetvalue is a dictionary method to looks up a key in a dictionary in one step, it returns true and puts the value in an out variable if found, or returns false (with a default value) without crashing if the key is missing.
                 {
                     Console.WriteLine(teacher);
                     teachers["Math"] = "Joe";                                    // change the value for Math

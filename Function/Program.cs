@@ -6,6 +6,10 @@ using System.Threading.Tasks;
 
 namespace Function
 {
+
+    // function is also commonly called "method" 
+
+
     class Test                           // this is a class
     {
         public static void something()        // and if you wanna call a function that is not static, then u need to create an instance of the class, see the example at Main() function 

@@ -14,13 +14,13 @@ namespace outParameter_SIMPLER_
             int num2;                                 // int num;  can also declare first if u dont wanna do inline declaration
 
 
-            changenumusingOut(out num2);              // or inline: ChangeNumUsingOut(out int num2);
-            Console.WriteLine(num2);                  // display what value it receive at the void function     
+            ChangeNumUsingOut(out num2);              // or inline: ChangeNumUsingOut(out int num2);
+            Console.WriteLine(num2);                  // display what value it receive IN the void function/Method     
         }
 
-        static void changenumusingOut(out int num)
+        static void ChangeNumUsingOut(out int num)
         {
-             // Console.Write(num)                          // try uncomment and u see compile error
+             // Console.Write(num);                         // try uncomment and u see compile error, since out doesnt let you read existing value even if u initialize it at main
              num = 20;                                      // for out parameter, assignation is a MUST (on every code path), if not it will be error, and it must before u display it
             Console.WriteLine(num);           
         }

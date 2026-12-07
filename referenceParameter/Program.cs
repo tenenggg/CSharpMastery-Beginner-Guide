@@ -4,34 +4,29 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace outParameter_SIMPLER_
+namespace referenceParameter
 {
     internal class Program
     {
 
-
-        // passing by reference is when you also pass the memory address location of that variable, rather than only the value
-        // the method is the same as out but the main difference is :
-        // for out u need to make use of the value u pass even if u dont wanna change it(you need to assign it in the function)
-        // while ref didnt need to, you can assign in ref, but you dont have to if you dont wanna change the value
-
-        // also by ref is quicker in term of program speed and efficiency cause you dont create another variable but u replace it
         static void Main(string[] args) 
         {
 
-            int num = 10;
-            string name = "Imam";
-            Assign(ref num, ref name);                        
+            int num = 10;                             // unlike out parameter, we must initialize value cause it will be passed to the function, if you
+            string name = "Imam";                     // must initialize, because the method/function can read the existing value, if not, will cause error  
+            Assign(ref num, ref name);                // ref needs an already-initialized variable, so inline declaration isnt possible
 
 
 
-            Console.WriteLine(num);                  // the value now changes because we using void function that have out
+            Console.WriteLine(num);                  // the value has changed
             Console.WriteLine(name);        
         }
 
         static void Assign(ref int num, ref string name)
         {
-            num = 20;
+            Console.WriteLine(num);                  // ref lets you read the existing value (out would error here)
+            Console.WriteLine(name);
+            num = 20;                                // unlike out parameter, we arent required to assign, do or not it will not cause errors
             name = "Imamuddin"; 
         }
 

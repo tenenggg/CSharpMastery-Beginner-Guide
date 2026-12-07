@@ -6,13 +6,16 @@ using System.Threading.Tasks;
 
 namespace classVariable_Function_sScope
 {
-    // compiler will always priotise the local variable than global variable
-    // so lets say we make 2 similar variable with different value, 1 on global and 1 on local, the local value will output
 
 
     // Properties are the easier way to implement get/set.
-    // You make a private field (name, age) and expose it through a public property (Name, Age).
-
+    // You make a private field (name, age) and expose it through a public property method
+    // property dont have the same format as method/function or constructors
+    // isntead its creating class field but with {} 
+    // but under the hood it's actually methods. The compiler turns:
+    //      get  -> get_Name()
+    //      set  -> set_Name(value)
+    // That's why you can put logic (validation, etc.) inside get/set.
     internal class Program
     {
         class Person {
@@ -21,8 +24,19 @@ namespace classVariable_Function_sScope
             private int age;
 
 
-            // Auto-implemented properties: the compiler creates a hidden private backing field for you, so it write there public but actually private
-            // you don't declare name/age yourself. Use this when get/set need no extra logic like below, so you dont need to write longer get/set
+            public Person (string name, int age)
+            {
+                Name = name;                 //  Assign to the properties (Name, Age) and not this.name anymore, 
+                Age = age;                   //  cause now it goes through property first then class fields,
+                                             //  unlike before, it goes directly to class fields, when u arent using property, and only using normal getset method
+            }
+
+
+
+
+            // Auto-implemented properties: the compiler creates a hidden private backing field for you
+            // so you don't declare name/age yourself.
+            // Use this when get/set need no extra logic like below, so you dont need to write longer get/set
             // (no validation, no transformation). Just a plain read and write. Example :
 
             // public string name {get; set;}
@@ -67,12 +81,6 @@ namespace classVariable_Function_sScope
 
 
 
-            public Person (string name, int age)
-            {
-                Name = name;                 //  Assign to the properties (Name, Age) and not this. anymore for properties
-                Age = age;
-            }
-
 
 
 
@@ -92,17 +100,22 @@ namespace classVariable_Function_sScope
             Person person = new Person("aba", 33);
             Console.WriteLine(person.ReturnDetails());
 
-            person.Name = "";                                     // Properties let you use it like a normal variable instead
-            person.Age = 500;
+            person.Name = "";              // Properties let you use it like a normal variable. You're not touching the field directly,
+            person.Age = 500;              // you're going through the property, and assigning to it calls the set method (value = "")
 
             Console.WriteLine(person.ReturnDetails());
             Console.WriteLine($" My name is {person.Name} and am {person.Age} years old");
 
+            // and how did property knows  whether to call set or get? when u just write the Name or Age?
+            // the compiler itself determine it, it look at how u use the property in that line :
 
+            // - assigned to it (left side of =)  → set
+            // - used as a value (reading it)     → get
+            // - person.Age++ or += does both: get first, then set
 
         }
 
 
-      
+
     }
 }

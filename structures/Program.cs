@@ -8,60 +8,51 @@ namespace structures
 {
     internal class Program
     {
-
-        struct Person                          // like a new variable profile
+       
+        struct Person
         {
             public string name;
             public int age;
-            public int birthMonth;
+            public int birthMonth;  
             public int number;
 
-            public Person(string name, int age, int birthMonth, int number)    // making a constructor for the struct to call it easier                 
+            
+            public Person(string name, int age, int birthMonth, int number)
             {
-                                                                               // rather than assigning to Person person and person.name individually everything
-                                                                                        
-                this.name = name;                   
+                this.name = name;
                 this.age = age;
                 this.birthMonth = birthMonth;
                 this.number = number;
             }
-
         }
-
-
 
         static void Main(string[] args)
         {
+            Person person;
+            person = ReturnPerson();             // assigning the function that return an instance of person with values(user inputted), into the variable
 
-            Person person; 
-            person = ReturnPerson();    
-
-            Console.WriteLine($" {person.name} - {person.age} - {person.birthMonth} - {person.number}");
-
+            Console.WriteLine($"{person.name} - {person.age} - {person.birthMonth} - {person.number}");
         }
 
 
 
-
+        // here we ask input from user and make the data into a struct formated
         static Person ReturnPerson()
         {
-            Console.Write(" Enter your name: ");
-            string name = Console.ReadLine();
+            Console.Write("Enter your name: ");
+            string name = Console.ReadLine() ?? string.Empty;
 
-            Console.Write(" Enter your age : ");
+            Console.Write("Enter your age: ");
             int age = Convert.ToInt32(Console.ReadLine());
 
-            Console.Write(" Enter your birth month : ");
+            Console.Write("Enter your birth month: ");
             int birthMonth = Convert.ToInt32(Console.ReadLine());
 
-            Console.Write(" Enter your favourite number : ");
+            Console.Write("Enter your favourite number: ");
             int number = Convert.ToInt32(Console.ReadLine());
 
-
-            return new Person(name, age, birthMonth, number);               // give access to the struct constructor, to pass the value
-                                                                            // rather than assigning to Person person and person.name individually
+            return new Person(name, age, birthMonth, number);                 // creating instance of Person with newly inputted values(by user) and return it
         }
     }
 }
-
-// struct is easier way to code rather than using ref or out parameter
+            // Returning a struct is often cleaner than using multiple 'out' parameters

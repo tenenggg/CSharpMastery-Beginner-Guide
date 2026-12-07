@@ -17,6 +17,7 @@ namespace exercise_sumOfIntArray
                 1,2,3,4,5
             };
 
+
             int result = SumOfNumbers(numbers);
 
 
@@ -36,17 +37,25 @@ namespace exercise_sumOfIntArray
         }
 
 
-        static int SumOfNumbers( int[] numbers)
+        static int SumOfNumbers( int[] numbers2)
         {
 
             int total = 0;
-
-            for (int i = 0; i < numbers.Length; i++)    //or foreach
+            
+            for (int i = 0; i < numbers2.Length; i++)    // or foreach like above
             { 
-                total += numbers[i];
-            }
+                total += numbers2[i];
+            }            
 
             return total;
+
+            /*  
+                  foreach( int x in numbers2)
+                  {
+                      total += x;
+                  }
+            */
+
         }
     }
 }

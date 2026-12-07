@@ -45,7 +45,7 @@ namespace ClassFunctions
 
             Person person = new Person("Aba", 23,7);
 
-            // Console.WriteLine(ReturnDetails(person));        // from function inside the scope of Program
+            // Console.WriteLine(ReturnDetails(person.));        // from function inside the scope of Program
             Console.WriteLine(person.ReturnDetails());          // from function inside the scope of class
 
         }

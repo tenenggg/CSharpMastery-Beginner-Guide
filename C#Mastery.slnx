@@ -58,6 +58,7 @@
   <Project Path="stringFormattin/stringFormatting.csproj" Id="8826fe6f-172b-442b-89d6-54d0ef40fff2" />
   <Project Path="StringisNullorEmptyFunc/StringisNullorEmptyFunc.csproj" Id="722924ea-9162-4198-ba3d-30b45ad1e114" />
   <Project Path="StringIteration(looping)/StringIteration(looping).csproj" Id="6c44e126-61bf-457c-85c0-44bca06e02b0" />
+  <Project Path="structIntro/structIntro.csproj" Id="373ef4cc-7df3-444f-8d6b-8444bb3a3d13" />
   <Project Path="structures/structures.csproj" Id="616f7816-43c3-4fd6-9bd3-222190dc21fc" />
   <Project Path="Switch/Switch.csproj" Id="7eca94bd-17b6-477c-af27-2fca5817bb79" />
   <Project Path="tryNcatch/tryNcatch.csproj" Id="57837aeb-cd50-49f8-8869-870a4d8f9e81" />
