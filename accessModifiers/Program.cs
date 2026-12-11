@@ -9,6 +9,12 @@ namespace accessModifiers
     internal class Program
     {
 
+        // BankAccount is a perfect real life example of ENCAPSULATION :
+        // balance is private, so nobody outside can do account.balance = 1000000
+        // the only way to change it is Deposit() and Withdraw(), and both check the amount first
+        // so the class protects its own data, and access modifiers are the tool that makes encapsulation possible
+        // (private = hide it, public = the controlled door to it)
+
         class BankAccount
         {
             public string owner;                        // public    : anyone can use it, from anywhere
@@ -107,5 +113,17 @@ namespace accessModifiers
         //   top level class                      -> internal
 
         // good habit : start with private, only open up what really needs to be opened
+
+
+        // ENCAPSULATION recap (across 3 folders) :
+        // ClassFields      -> private fields + get/set METHODS with validation
+        // ClassProperties  -> private fields + PROPERTIES (the C# way), private set, readonly
+        // accessModifiers  -> the keywords that control who can see what, BankAccount as a real example
+        //
+        // the 4 pillars of OOP :
+        // 1. encapsulation  -> hide data, control access          (ClassFields, ClassProperties, accessModifiers)
+        // 2. inheritance    -> child reuses parent's code          (inheritanceBasics, baseKeyword)
+        // 3. polymorphism   -> same call, different behaviour      (virtualOverride, polymorphism, methodOverloading)
+        // 4. abstraction    -> show only what matters, hide how    (abstractClass, and later interfaces)
     }
 }

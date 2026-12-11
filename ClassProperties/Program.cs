@@ -8,6 +8,11 @@ namespace ClassProperties
 {
 
 
+    // ===== ENCAPSULATION, the C# way =====
+    // this is the SAME encapsulation as ClassFields (private field + controlled access)
+    // but instead of writing SetName()/getName() methods ourselves, we use a property
+    // the field is still private and hidden, the property is the "gate" that checks the value before letting it in
+    //
     // Properties are the easier way to implement get/set.
     // You make a private field (name, age) and expose it through a public property method
     // and that property will call the get set which calls the fields
@@ -113,6 +118,19 @@ namespace ClassProperties
             // - assigned to it (left side of =)  → set
             // - used as a value (reading it)     → get
             // - person.Age++ or += does both: get first, then set
+
+
+            // more encapsulation tools with properties :
+            //
+            // public string Name { get; private set; }     -> anyone can READ, but only code inside the class can CHANGE it
+            //                                                 (good for things like an ID that outsiders should never edit)
+            //
+            // public string Name { get; }                   -> read only, can only be set in the constructor, then never again
+            //
+            // private readonly int id;                      -> readonly field, same idea but for a field :
+            //                                                  set once in the constructor, after that even the class cant change it
+            //
+            // rule : give outsiders the LEAST access they need, if they only need to read it, dont give them set
 
         }
 

@@ -8,9 +8,20 @@ namespace ClassFields
 {
     internal class Program
     {
-        // get and set functions to restrict updating class fields  
+        // ===== ENCAPSULATION (1st pillar of OOP) =====
+        // what we are doing in this file has a name : ENCAPSULATION
+        // encapsulation = hide the data (private fields) and only let outside code touch it
+        // through methods that the class controls (SetName, SetAge, getName, getAge)
+        //
+        // why bother?
+        // 1. protect the data : Main cant do person.age = -500 anymore, SetAge() checks it first
+        // 2. one place for the rules : the validation is written once inside the class, not everywhere in Main
+        // 3. freedom to change : later you can change how name/age are stored inside, and Main doesnt need to change
+        //
+        // get and set functions to restrict updating class fields
         // so u need to use get and set method to change the class fields
         // but class field is still accessible if in the same class
+        // (next file ClassProperties does the same encapsulation, but the cleaner C# way)
         class Person
         {
             private string name;          // private only blocks code outside the class. 
@@ -115,4 +126,12 @@ namespace ClassFields
     // wondering why set needs parameters while get and some class doesnt?
     // if you need to change the value then it needs parameter
     // if you only need to read and return, then it doesnt
+
+
+    // ENCAPSULATION recap for this file :
+    // private fields      -> the data is hidden          (private string name;)
+    // public set methods  -> controlled way to change it  (SetName with validation)
+    // public get methods  -> controlled way to read it    (getName)
+    // in other languages like Java this getX()/setX() style is the normal way,
+    // but C# has a shorter way to write the same thing, called properties (see ClassProperties)
 }
