@@ -124,6 +124,9 @@ All projects target **.NET Framework 4.8.1** and use the classic (non-SDK) `.csp
 | Debugging 2 | [`debugging2`](debugging2/Program.cs) | Step Into (F11) / Step Out (Shift + F11), Autos and Watch windows, changing values while debugging |
 
 ### 8. OOP – Structs, Classes & Encapsulation
+
+> 🔒 **Encapsulation** (the first pillar of OOP) is covered across three folders: `ClassFields` (private fields + get/set methods), `ClassProperties` (the C# property way) and `accessModifiers` (the keywords, with `BankAccount` as a real example).
+
 | Topic | Folder | What's inside |
 |---|---|---|
 | Struct Intro | [`structIntro`](structIntro/Program.cs) | First `struct`: fields, constructor, `this.field = param`, `new` |
@@ -131,13 +134,16 @@ All projects target **.NET Framework 4.8.1** and use the classic (non-SDK) `.csp
 | Classes | [`classes`](classes/Program.cs) | `class` vs `struct` (reference vs value type), multiple constructors, garbage collection |
 | Class Functions | [`ClassFunctions`](ClassFunctions/Program.cs) | Passing an object's fields (or the whole object) into a function in `Program` |
 | Class Functions 2 | [`ClassFunctions2`](ClassFunctions2/Program.cs) | Moving the method **inside** the class: `person.ReturnDetails()` |
-| Class Fields | [`ClassFields`](ClassFields/Program.cs) | `private` fields, getter/setter methods with validation, arrow `=>` methods |
-| Class Properties | [`ClassProperties`](ClassProperties/Program.cs) | Properties with `get` / `set`, `value` keyword, auto-implemented properties |
+| Class Fields | [`ClassFields`](ClassFields/Program.cs) | 🔒 **Encapsulation** part 1: `private` fields, getter/setter methods with validation, arrow `=>` methods |
+| Class Properties | [`ClassProperties`](ClassProperties/Program.cs) | 🔒 **Encapsulation** part 2: properties with `get` / `set`, `value` keyword, auto-implemented properties, `private set`, `readonly` |
 | ToString() & Equals() Override | [`ClassToStringFuncOverride`](ClassToStringFuncOverride/Program.cs) | Overriding `object.ToString()` and `Equals()`, first look at `is` / `as` |
 | Class Constructors | [`ClassConstructors`](ClassConstructors/Program.cs) | Default constructor, constructor chaining `: this(...)`, object initializer `new Person { ... }` |
-| Access Modifiers | [`accessModifiers`](accessModifiers/Program.cs) | `public`, `private`, `protected`, `internal`, defaults, `protected internal` / `private protected` |
+| Access Modifiers | [`accessModifiers`](accessModifiers/Program.cs) | 🔒 **Encapsulation** part 3: `public`, `private`, `protected`, `internal`, defaults, plus a recap of the 4 OOP pillars |
 
 ### 9. OOP – Inheritance, Polymorphism & Abstraction
+
+> 🏛️ **The 4 pillars of OOP:** Encapsulation (section 8) · Inheritance (`inheritanceBasics`, `baseKeyword`) · Polymorphism (`virtualOverride`, `polymorphism`, `methodOverloading`) · Abstraction (`abstractClass`, interfaces next)
+
 | Topic | Folder | What's inside |
 |---|---|---|
 | Inheritance Basics | [`inheritanceBasics`](inheritanceBasics/Program.cs) | Parent/child classes with `: Animal`, "is-a" vs "has-a", everything inherits from `object` |

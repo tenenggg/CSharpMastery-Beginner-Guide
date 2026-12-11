@@ -80,8 +80,7 @@ namespace polymorphism
             };
 
 
-            // same line of code, animal.MakeSound(), but different result every loop
-            // C# checks the real object while the program is running, then picks the matching override
+            // 2 ways of running the function to display each data in list
             foreach (Animal animal in animals)
             {
                 animal.MakeSound();
@@ -89,14 +88,24 @@ namespace polymorphism
 
             Console.WriteLine();
 
+            for (int i = 0; i < animals.Count; i++)
+            {
+                animals[i].MakeSound();
+                    
+            }
+
+            Console.WriteLine();
+
 
             WakeUp(new Dog("Buddy"));                   // Dog gets passed into a parameter of type Animal, totally fine
+            Console.WriteLine();
             WakeUp(new Cow("Daisy"));
-
+            Console.WriteLine();
 
             // normal array works the same way
             Animal[] farm = { new Cow("Moo"), new Cat("Kitty") };
             farm[0].MakeSound();
+            farm[1].MakeSound();
         }
 
 

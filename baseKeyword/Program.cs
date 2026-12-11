@@ -18,7 +18,7 @@ namespace baseKeyword
 
             public Animal(string name, int age)
             {
-                Name = name;                                         // it gets the fields now through property, so not this.name anymore
+                Name = name;                                         // it ge   ts the fields now through property, so not this.name anymore
                 Age = age;
                 Console.WriteLine("Animal constructor ran");
             }
@@ -36,7 +36,9 @@ namespace baseKeyword
             public string Breed { get; set; }
 
             // constructors are not inherited, so Dog must write its own, only fields and methods are inherited
-            // : base(name, age) means "call the PARENT's constructor first and give it these values", to gain its fields
+            // : base(name, age) means "call the PARENT's constructor first and give it these values(dog's parameter)",
+            // and that values will go through get & set of parent's constructor
+            
             // so the parent sets up name and age, and Dog only needs to set up the Breed that is new, thats why above only have breed constructors
             public Dog(string name, int age, string breed) : base(name, age)
             {

@@ -14,11 +14,13 @@ namespace ClassConstructors
             public int age;
 
 
-            // 1. default constructor : no parameters
+            // 1. default constructor / parameterless constructor : no parameters
             // if you dont write ANY constructor, C# gives the class a hidden empty one for free       public Person (){}
-            // which means if u write Person person = new Person() , the varaible will default to its default value
-            // but the moment you write any constructor yourself, that free one disappears, and u can create new only for that constructor format u did
+            // which means if u write Person person = new Person() , the variable will default to its default value if there are no value inserted
+            // but the moment you write any constructor yourself, that free one disappears, and u can create new only for that constructor u did
             // so if you still want new Person() to work, you have to write it yourself like this
+
+            // and also parameterless constructor, doesnt give u get and set, so if the fields are private, u still need get and set
             public Person()
             {
 

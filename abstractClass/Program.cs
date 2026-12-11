@@ -15,7 +15,7 @@ namespace abstractClass
         {
             public string name;
 
-            public Shape(string name)                   // abstract class can still have fields and constructors, the children call it with base(...)
+            public Shape(string name)                   // abstract class can still have fields and constructors, the children call it with base key(inheritance)
             {
                 this.name = name;
             }
@@ -39,6 +39,12 @@ namespace abstractClass
         {
             public double radius;
 
+
+            // no "name" parameter here because Circle passes it to base immediately (hardcoded "Circle")
+            // if we DID add a name parameter, main would have to give it : new Circle("Circle", 5)
+            // but since we didnt, main only gives the radius : new Circle(5)
+            // either way the parent constructor still gets a name, the difference is WHO decides it (main or the child class)
+            // same as at rectangle
             public Circle(double radius) : base("Circle")
             {
                 this.radius = radius;
