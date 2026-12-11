@@ -11,12 +11,14 @@ namespace baseKeyword
 
         class Animal
         {
-            public string Name { get; set; }
-            public int Age { get; set; }
+
+            // this is called auto implementated properties
+            public string Name { get; set; }                // property format, but without validation, and are wrote at fields
+            public int Age { get; set; }                    // cause the way we write property before is by create another line and also with validation
 
             public Animal(string name, int age)
             {
-                Name = name;
+                Name = name;                                         // it gets the fields now through property, so not this.name anymore
                 Age = age;
                 Console.WriteLine("Animal constructor ran");
             }
@@ -33,9 +35,9 @@ namespace baseKeyword
         {
             public string Breed { get; set; }
 
-            // constructors are not inherited, so Dog must write its own
-            // : base(name, age) means "call the PARENT's constructor first and give it these values"
-            // so the parent sets up name and age, and Dog only needs to set up the Breed that is new
+            // constructors are not inherited, so Dog must write its own, only fields and methods are inherited
+            // : base(name, age) means "call the PARENT's constructor first and give it these values", to gain its fields
+            // so the parent sets up name and age, and Dog only needs to set up the Breed that is new, thats why above only have breed constructors
             public Dog(string name, int age, string breed) : base(name, age)
             {
                 Breed = breed;
@@ -44,6 +46,7 @@ namespace baseKeyword
 
             // base.something also lets you call the parent's version of a method from inside the child
             // here we reuse Animal's ToString() and just add the breed behind it, instead of writing the whole thing again
+            // so we have the parents tostring + our tostring
             public override string ToString()
             {
                 return (base.ToString() + $", breed : {Breed}");

@@ -46,14 +46,19 @@ namespace stringEqualsFunction
 
 
 
-            // we need to practise to use .Equals() rather than == or != 
-            // because they may seem the same 
-            // but the difference is .Equals() compares the literal value of the variables
-            // while == compares the location that held the values inside memory address  and also the literal value itself (both)
-            // which can be seen if you see the same 2 variable output value but different data type like string and object
+            // for string, == and .Equals() BOTH compare the text (the value), not the memory address
+            // because C# overloads == for string so it checks the characters, so "Hello" == "Hello" is true
+            // the difference only shows when one side is NOT typed as string, like object :
+            //      object a = new string("Hello".ToCharArray());
+            //      object b = new string("Hello".ToCharArray());
+            //      a == b          -> false, because for object, == compares the reference (memory address)
+            //      a.Equals(b)     -> true,  because Equals is virtual, so string's version runs and compares the text
 
-            // which also means that == is more strict and more details to be checking both the value and memory
-            // while .Equals() are only concerned of the literal values 
+            // so why still practise .Equals()?
+            // it lets you choose how to compare, like ignoring upper/lower case :
+            //      name.Equals("imam", StringComparison.OrdinalIgnoreCase)
+            // but careful, name.Equals(...) crashes if name is null, while == does not
+            // string.Equals(a, b) is the safe version that works even if a is null
 
             // also if you are using .Equals for a single character we need to do .Equals(' ') while for string is .Equal(" ")
 

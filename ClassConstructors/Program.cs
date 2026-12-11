@@ -15,15 +15,27 @@ namespace ClassConstructors
 
 
             // 1. default constructor : no parameters
-            // if you dont write ANY constructor, C# gives the class a hidden empty one for free.
-            // but the moment you write any constructor yourself, that free one disappears.
+            // if you dont write ANY constructor, C# gives the class a hidden empty one for free       public Person (){}
+            // which means if u write Person person = new Person() , the varaible will default to its default value
+            // but the moment you write any constructor yourself, that free one disappears, and u can create new only for that constructor format u did
             // so if you still want new Person() to work, you have to write it yourself like this
             public Person()
             {
-                name = "Unknown";
-                age = -1;
-                Console.WriteLine("constructor 1 (empty) ran");
+
             }
+            // but the default value for these are string = null, int = 0
+            // which can be confusing as 0 is a valid data
+            // so we create our own valid value, which is :
+
+            /*
+                public Person()
+                {
+                    name = "Unknown";
+                    age = -1
+                }
+            */
+
+
 
 
             // 2. constructor with 1 parameter
@@ -32,7 +44,6 @@ namespace ClassConstructors
             // the chained one (constructor 3) runs FIRST, then the body of this one runs after
             public Person(string name) : this(name, -1)
             {
-                Console.WriteLine("constructor 2 (name only) ran");
             }
 
 
@@ -41,14 +52,13 @@ namespace ClassConstructors
             {
                 this.name = name;
                 this.age = age;
-                Console.WriteLine("constructor 3 (name and age) ran");
             }
 
 
-            // this is the constructor overloading : same name (the class name), different parameters
-            // C# picks the right one by looking at what you put inside new Person(...)
-
-
+            // override ToString: changes what prints when you Console.WriteLine the object
+            // if u dont write this override method/function it just default to prints the class name
+            // without override: "ClassConstructors.Program+Person"
+            // with override:    "Bom, 23"
             public override string ToString()
             {
                 return ($"{name}, {age}");
@@ -75,9 +85,14 @@ namespace ClassConstructors
             Console.WriteLine();
 
 
-            // object initializer : runs the empty constructor first, then assigns the public fields one by one
+            // object initializer : runs the empty constructor first which assign it to default value,
+            // then assigns the class fields one by one
             // only works if the fields are public (or properties with public set)
-            Person p4 = new Person() { name = "Bom", age = 23 };
+            Person p4 = new Person() 
+            { 
+                name = "Bom", 
+                age = 23 
+            };
             Console.WriteLine(p4);
 
         }

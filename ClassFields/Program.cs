@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ClassFunctions
+namespace ClassFields
 {
     internal class Program
     {
@@ -108,9 +108,9 @@ namespace ClassFunctions
 
     // and remember the syntax for
     // creating class/struct              :              class/struct Person  
-    // creating class fields/variable     :              public string name
+    // creating class fields/variable     :              public string variableName
     // creating class constructor         :              public Person (string name, int age)
-    // creating class method              :              public string/int/void  funcName (parameters)
+    // creating class method/function     :              public string/int/void  funcName (parameters)
 
     // wondering why set needs parameters while get and some class doesnt?
     // if you need to change the value then it needs parameter

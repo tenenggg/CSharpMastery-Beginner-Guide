@@ -89,6 +89,7 @@ namespace virtualOverride
 
         // remember when we did : public override string ToString() in the Person class?
         // it worked because in the class called object, ToString() is already marked virtual. thats the whole secret
+ 
 
         // virtual   (in the parent) : you MAY override it, if you dont, the parent's version is used
         // override  (in the child)  : replaces the parent's version

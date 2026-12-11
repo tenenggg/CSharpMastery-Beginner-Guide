@@ -24,7 +24,9 @@ namespace exercise_sumOfIntArray
 
 
 
-            if (result > -1)
+            // check the array length, not the result
+            // an empty array sums to 0 (not -1), so "result > -1" was always true and never caught the empty case
+            if (numbers.Length > 0)
             {
                 Console.WriteLine($" the total is : {result}");
             }

@@ -7,116 +7,167 @@ These are my personal way of studying C#, by writing clean codes and detailed no
     <img src="mindmap.png" alt="C# Mastery Mind Map" width="100%" />
   </a>
   <br>
-  <sub>🔍 <em>Tip: Click the mind map to view and zoom in full resolution.</em></sub>
+  <sub>🔍 <em>Tip: Click the mind map to view and zoom in full resolution. The mind map covers parts 1 to 8 up to <code>ToString()</code> override. Parts 8 (constructors, access modifiers) and 9 are listed below only.</em></sub>
 </p>
 
 ## Overview
-This repository contains a comprehensive, step-by-step guide to mastering C# from beginner to intermediate levels. Every topic is implemented as a standalone, runnable console project with code and explanatory comments inside `Program.cs`.
+This repository is a step-by-step guide to C#, from beginner to intermediate. Every topic is a standalone, runnable console project. The code and the explanation (as comments) both live inside that folder's `Program.cs`.
 
-Whether you are starting from zero or refreshing your understanding of C# syntax, data structures, algorithms, and Object-Oriented Programming (OOP), you can follow along with the syllabus sequence below.
+The order below follows [`C# Syllabus Sequences.txt`](C%23%20Syllabus%20Sequences.txt), so you can go from top to bottom: fundamentals → strings → collections → functions → error handling → OOP.
 
 ---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- [.NET SDK](https://dotnet.microsoft.com/download) installed, or [Visual Studio](https://visualstudio.microsoft.com/) / [VS Code](https://code.visualstudio.com/) with C# Dev Kit.
+All projects target **.NET Framework 4.8.1** and use the classic (non-SDK) `.csproj` format, so you need:
+- **Windows** with [Visual Studio](https://visualstudio.microsoft.com/) (Community is free) and the **".NET desktop development"** workload installed.
+
+> ⚠️ `dotnet run` does **not** work on these projects. The .NET CLI only runs SDK-style projects, and running it here gives the error *"Ensure you have a runnable project type"*. Use Visual Studio instead.
 
 ### Clone & Run
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/csharp-mastery-notes.git
+   git clone https://github.com/tenenggg/CSharpMastery-Beginner-Guide.git
    ```
-2. Navigate into any topic folder and run:
-   ```bash
-   cd DataTypes
-   dotnet run
-   ```
-   Or open `C#Mastery.slnx` directly in Visual Studio.
+2. Open `C#Mastery.slnx` in Visual Studio (2022 17.13+ supports `.slnx`).
+3. In **Solution Explorer**, right-click the topic you want → **Set as Startup Project**.
+4. Press **F5** (debug) or **Ctrl + F5** (run without debugging).
+
+### How to Read Each Topic
+- Open the folder's `Program.cs`. The notes are written as `//` and `/* */` comments next to the code they explain.
+- Some files have extra examples in commented-out blocks marked *"uncomment to try"*. Uncomment them and run to see them work.
+- Folders starting with `exercise-` are practice challenges that combine the topics before them.
 
 ---
 
 ## 📚 Syllabus & Learned Topics
 
 ### 1. Fundamentals & Console I/O
-- **Data Types**: Understanding value types, integers, floating-point numbers, characters, and booleans ([`DataTypes/Program.cs`](DataTypes/Program.cs)).
-- **Console Input & Output**: Reading user inputs with `Console.ReadLine()` and displaying output with `Console.WriteLine()` ([`consoleInputOutput/Program.cs`](consoleInputOutput/Program.cs)).
-- **Operators & Variables**: Arithmetic operators, remainder (`%`), compound assignments, and type inference with `var` ([`Operator,remainder, var and co/Program.cs`](Operator%2Cremainder%2C%20var%20and%20co/Program.cs)).
+| Topic | Folder | What's inside |
+|---|---|---|
+| Data Types | [`DataTypes`](DataTypes/Program.cs) | `int`, `long`, `float`, `double`, `decimal` and their `L/F/D/M` suffixes, `string` vs `char`, `bool`, `MaxValue`/`MinValue`, `Convert.ToInt32()` etc., and keyword vs identifier vs literal |
+| Console Input & Output | [`consoleInputOutput`](consoleInputOutput/Program.cs) | `Console.Write` vs `WriteLine`, `Console.ReadLine()` always returns a string, converting input to `int` |
+| Operators, Remainder, `var` & `const` | [`Operator,remainder, var and co`](Operator%2Cremainder%2C%20var%20and%20co/Program.cs) | `++`/`--`, `+=`, pre vs post increment, string concatenation, `%` for odd/even, `var` vs `dynamic`, `const` |
 
 ### 2. Control Flow & Conditionals
-- **If / Else Statements**: Decision-making and branching execution paths ([`IfElse and switch/Program.cs`](IfElse%20and%20switch/Program.cs)).
-- **Switch Statements**: Multi-way branch selection and switch cases ([`Switch/Program.cs`](Switch/Program.cs)).
-- **Loops**: Iteration using `for`, `while`, and `do-while` loops ([`loop/Program.cs`](loop/Program.cs)).
-- **Loop Exercise**: Practical challenge combining loops and conditional statements ([`loop&if else mini exercise/Program.cs`](loop%26if%20else%20mini%20exercise/Program.cs)).
+| Topic | Folder | What's inside |
+|---|---|---|
+| If / Else | [`IfElse`](IfElse/Program.cs) | `if` / `else if` / `else` with `&&` and `\|\|` (switch has its own folder below) |
+| Switch | [`Switch`](Switch/Program.cs) | `switch` / `case` / `break` / `default` |
+| Loops | [`loop`](loop/Program.cs) | `for` loop, plus notes on `while`, `do-while` and `foreach` and when to use each |
+| Exercise – Loop & If Else | [`loop&if else mini exercise`](loop%26if%20else%20mini%20exercise/Program.cs) | Multiplication quiz that loops until the answer is correct |
 
-### 3. Parsing, Formatting & Number Operations
-- **TryParse**: Safe string-to-number parsing avoiding runtime exceptions ([`TryParse Function/Program.cs`](TryParse%20Function/Program.cs)).
-- **Numeric Formatting**: Formatting currency, percentages, decimals, and custom number layouts ([`numeric formatting/Program.cs`](numeric%20formatting/Program.cs)).
-- **Exercise - Timetable**: Building an interactive multiplication timetable ([`exercise-TimeTable/Program.cs`](exercise-TimeTable/Program.cs)).
-- **Exercise - FizzBuzz**: Implementing the classic FizzBuzz interview challenge ([`exercise-fizzbuzz-game/Program.cs`](exercise-fizzbuzz-game/Program.cs)).
+### 3. Parsing & Number Formatting
+| Topic | Folder | What's inside |
+|---|---|---|
+| TryParse | [`TryParse Function`](TryParse%20Function/Program.cs) | `int.TryParse(input, out int result)`: safe conversion that returns `true`/`false` instead of crashing |
+| Numeric Formatting | [`numeric formatting`](numeric%20formatting/Program.cs) | `string.Format("{0:0.00}")`, `ToString("C")` currency, `CultureInfo` for other countries |
+| Exercise – Timetable | [`exercise-TimeTable`](exercise-TimeTable/Program.cs) | Multiplication table with `TryParse` and composite formatting |
+| Exercise – FizzBuzz | [`exercise-fizzbuzz-game`](exercise-fizzbuzz-game/Program.cs) | Classic FizzBuzz using `%` |
 
 ### 4. Strings & Text Processing
-- **Verbatim String Literal**: Multiline strings, file paths, and escaping characters with `@` ([`VerbatingStringLiteral/Program.cs`](VerbatingStringLiteral/Program.cs)).
-- **String Formatting**: String interpolation (`$""`) and composite formatting ([`stringFormattin/Program.cs`](stringFormattin/Program.cs)).
-- **Empty Strings**: Understanding `string.Empty` vs `""` ([`empty/Program.cs`](empty/Program.cs)).
-- **String Equals Function**: Comparing strings, case sensitivity, and ordinal comparisons ([`stringEqualsFunction/Program.cs`](stringEqualsFunction/Program.cs)).
-- **String Iteration**: Looping through characters in a string with indexers and `foreach` ([`StringIteration(looping)/Program.cs`](StringIteration%28looping%29/Program.cs)).
-- **String IsNullOrEmpty**: Validating strings using `string.IsNullOrEmpty` and `IsNullOrWhiteSpace` ([`StringisNullorEmptyFunc/Program.cs`](StringisNullorEmptyFunc/Program.cs)).
-- **Exercise - Print String Reverse**: Reversing strings through loop iteration ([`exercise-printStringReverse/Program.cs`](exercise-printStringReverse/Program.cs)).
-- **Exercise - Password Checker**: Password validation rule checker ([`exercise-passwordChecker/Program.cs`](exercise-passwordChecker/Program.cs)).
-- **Conditional Operator**: Ternary operator (`?:`) shorthand for compact conditional logic ([`conditional operator/Program.cs`](conditional%20operator/Program.cs)).
+| Topic | Folder | What's inside |
+|---|---|---|
+| Verbatim String Literal | [`VerbatimStringLiteral`](VerbatimStringLiteral/Program.cs) | Escape characters (`\n`, `\"`, `\\`) vs `@"..."` verbatim strings |
+| String Formatting | [`stringFormatting`](stringFormatting/Program.cs) | Concatenation, composite formatting `{0}`, interpolation `$""`, `string.Concat()` |
+| Empty Strings | [`emptyString`](emptyString/Program.cs) | Checking input with `string.Empty` |
+| String Equals | [`stringEqualsFunction`](stringEqualsFunction/Program.cs) | `.Equals()` vs `==` for strings (both compare text), when `.Equals()` is useful, null safety |
+| String Iteration | [`StringIteration(looping)`](StringIteration%28looping%29/Program.cs) | A string as a `char` array, looping with an index, `.Length`, `.Contains()`, `Thread.Sleep()` |
+| String IsNullOrEmpty | [`StringisNullorEmptyFunc`](StringisNullorEmptyFunc/Program.cs) | `null` vs `""`, and `string.IsNullOrEmpty()` |
+| Exercise – Print String Reverse | [`exercise-printStringReverse`](exercise-printStringReverse/Program.cs) | Printing a string backwards with a reverse `for` loop |
+| Exercise – Password Checker | [`exercise-passwordChecker`](exercise-passwordChecker/Program.cs) | Confirm-password check with `IsNullOrEmpty` and `.Equals()` |
+| Conditional Operator | [`conditional operator`](conditional%20operator/Program.cs) | Ternary `? :`, null-coalescing `??` / `??=`, and a rule of thumb for which to use |
+
+📝 **Reference notes (no runnable code, just notes):**
+| Topic | Folder | What's inside |
+|---|---|---|
+| String & Char Methods | [`String and Char Notes`](String%20and%20Char%20Notes/Program.cs) | Short cheat sheet: instance methods (`msg.Trim()`) vs static methods (`string.Join()`, `char.IsDigit()`) |
+| Instance vs Static Methods (detailed) | [`Notes of Method on identifier or data type`](Notes%20of%20Method%20on%20identifier%20or%20data%20type/Program.cs) | Longer version of the above: why `msg.Contains()` works but `msg.IsNullOrEmpty()` doesn't |
 
 ### 5. Arrays & Collections
-- **Arrays**: Initializing fixed-size arrays and accessing elements by index ([`arrays/Program.cs`](arrays/Program.cs)).
-- **Array Sorting**: Ordering elements with `Array.Sort()` ([`arraysorting/Program.cs`](arraysorting/Program.cs)).
-- **Array Reverse**: Inverting array element order with `Array.Reverse()` ([`reversearray/Program.cs`](reversearray/Program.cs)).
-- **Array Clearing**: Resetting array elements with `Array.Clear()` ([`arrayclearing/Program.cs`](arrayclearing/Program.cs)).
-- **Array IndexOf**: Searching for element positions with `Array.IndexOf()` ([`arrayindexOf/Program.cs`](arrayindexOf/Program.cs)).
-- **Lists**: Dynamic collections using `List<T>`, adding, removing, and iterating items ([`list/Program.cs`](list/Program.cs)).
-- **Dictionaries**: Key-value pair data structures with `Dictionary<TKey, TValue>` ([`Dictionary/Program.cs`](Dictionary/Program.cs)).
-- **Exercise - Odd & Even Split**: Separating numbers into odd and even collections ([`exercises-odd&evenNumberSplit/Program.cs`](exercises-odd%26evenNumberSplit/Program.cs)).
-- **Exercise - Array of Multiples**: Generating an array of multiples for a given number ([`arrayOfMultiples/Program.cs`](arrayOfMultiples/Program.cs)).
+| Topic | Folder | What's inside |
+|---|---|---|
+| Arrays | [`arrays`](arrays/Program.cs) | Creating a fixed-size array from user input, `for` vs `foreach` |
+| Array Sorting | [`arraysorting`](arraysorting/Program.cs) | Manual **bubble sort**, with `Array.Sort()` as the shortcut |
+| Array Reverse | [`reversearray`](reversearray/Program.cs) | `Array.Reverse()`, plus a manual reverse in a commented block |
+| Array Clearing | [`arrayclearing`](arrayclearing/Program.cs) | Manual clearing with `default`, plus `Array.Clear()` |
+| Array IndexOf | [`arrayindexOf`](arrayindexOf/Program.cs) | Manual linear search, plus `Array.IndexOf()` (returns `-1` when not found) |
+| Lists | [`list`](list/Program.cs) | `List<T>`, `.Add()`, `.RemoveAt()`, `.Count`, list vs array |
+| Dictionaries | [`Dictionary`](Dictionary/Program.cs) | `Dictionary<TKey, TValue>`, `KeyValuePair`, `ElementAt()`, `TryGetValue()`, `ContainsKey()`, `Remove()` |
+| Exercise – Odd & Even Split | [`exercise-oddEvenNumberSplit`](exercise-oddEvenNumberSplit/Program.cs) | Splitting 0–20 into two `List<int>` |
+| Exercise – Array of Multiples | [`exercise-arrayOfMultiples`](exercise-arrayOfMultiples/Program.cs) | Filling an array with multiples of a number |
 
 ### 6. Functions & Methods
-- **Functions Introduction**: Modularizing reusable logic into methods ([`Function/Program.cs`](Function/Program.cs)).
-- **Void Functions**: Writing methods that perform actions without returning values ([`voidFunctions/Program.cs`](voidFunctions/Program.cs)).
-- **Return Type Functions**: Creating methods that compute and return values ([`returnTypeFunctions/Program.cs`](returnTypeFunctions/Program.cs)).
-- **Function Parameters**: Passing data and arguments into methods ([`FunctionsParameters/Program.cs`](FunctionsParameters/Program.cs)).
-- **Optional Parameters**: Defining default argument values in method signatures ([`OptionalParameters/Program.cs`](OptionalParameters/Program.cs)).
-- **Named Parameters**: Calling methods using explicit parameter names ([`namedParameters/Program.cs`](namedParameters/Program.cs)).
-- **Out Parameters**: Returning multiple values from a method via `out` ([`outParameters/Program.cs`](outParameters/Program.cs)).
-- **Out Parameter (Simpler)**: Modern simplified `out` variable declaration syntax ([`outParameter(SIMPLER)/Program.cs`](outParameter%28SIMPLER%29/Program.cs)).
-- **Reference Parameters**: Passing variables by reference using `ref` ([`referenceParameter/Program.cs`](referenceParameter/Program.cs)).
-- **Exercise - Area of Triangle**: Method calculation exercise ([`exercise-areaOftriangle/Program.cs`](exercise-areaOftriangle/Program.cs)).
-- **Exercise - Sum of Int Array**: Computing totals from integer arrays using methods ([`exercise-sumOfIntArray/Program.cs`](exercise-sumOfIntArray/Program.cs)).
+| Topic | Folder | What's inside |
+|---|---|---|
+| Functions Introduction | [`Function`](Function/Program.cs) | `Main()`, calling a function from the same class vs another class, `static` vs creating an instance |
+| Void Functions | [`voidFunctions`](voidFunctions/Program.cs) | Functions that do an action and return nothing |
+| Return Type Functions | [`returnTypeFunctions`](returnTypeFunctions/Program.cs) | Returning values, `Console.Title`, keeping one job per function, void vs return rule of thumb |
+| Function Parameters | [`FunctionsParameters`](FunctionsParameters/Program.cs) | Passing arguments, reusable `ReadInt()` / `ReadStr()` input helpers |
+| Optional Parameters | [`OptionalParameters`](OptionalParameters/Program.cs) | Default parameter values (`string name = "Joe"`, `int b = default`) |
+| Named Parameters | [`namedParameters`](namedParameters/Program.cs) | Calling with `name: value` in any order |
+| Out Parameters | [`outParameters`](outParameters/Program.cs) | Returning extra values with `out` (the TryParse pattern), `StringComparison.OrdinalIgnoreCase` |
+| Out Parameter (Simpler) | [`outParameter(SIMPLER)`](outParameter%28SIMPLER%29/Program.cs) | Minimal `out` example, inline `out int x` declaration |
+| Reference Parameters | [`referenceParameter`](referenceParameter/Program.cs) | `ref`, with a `ref` vs `out` comparison table |
+| Exercise – Area of Triangle | [`exercise-areaOftriangle`](exercise-areaOftriangle/Program.cs) | Input helper + calculation function, avoiding integer division with `2.0` |
+| Exercise – Sum of Int Array | [`exercise-sumOfIntArray`](exercise-sumOfIntArray/Program.cs) | Passing an array into a function and returning the total |
 
 ### 7. Exception Handling & Debugging
-- **Exception Handling**: Understanding runtime errors and graceful failure handling ([`exceptionHandling/Program.cs`](exceptionHandling/Program.cs)).
-- **Try & Catch**: Catching and managing exceptions safely ([`tryNcatch/Program.cs`](tryNcatch/Program.cs)).
-- **Print Error Messages**: Inspecting `Exception.Message` and error details ([`PrintErrorMessages/Program.cs`](PrintErrorMessages/Program.cs)).
-- **Exercise - Custom TryParse**: Building your own robust TryParse method from scratch ([`customTryParse/Program.cs`](customTryParse/Program.cs)).
-- **Debugging**: Breakpoints, call stacks, and inspecting local variables ([`Debugging/Program.cs`](Debugging/Program.cs)).
-- **Debugging 2**: Advanced step-through debugging and watches ([`debugging2/Program.cs`](debugging2/Program.cs)).
+| Topic | Folder | What's inside |
+|---|---|---|
+| Exception Handling | [`exceptionHandling`](exceptionHandling/Program.cs) | What happens **without** handling: `FormatException` and `OverflowException` crash the program |
+| Try & Catch | [`tryNcatch`](tryNcatch/Program.cs) | `try` / multiple `catch` blocks, ordering (general `Exception` last), retry loop |
+| Print Error Messages | [`PrintErrorMessages`](PrintErrorMessages/Program.cs) | `catch (Exception e)` and `e.Message` |
+| Exercise – Custom TryParse | [`exercise-customTryParse`](exercise-customTryParse/Program.cs) | Writing your own `TryParse` with `try/catch` + `out` |
+| Debugging | [`Debugging`](Debugging/Program.cs) | Breakpoints, F5, Step Over (F10) |
+| Debugging 2 | [`debugging2`](debugging2/Program.cs) | Step Into (F11) / Step Out (Shift + F11), Autos and Watch windows, changing values while debugging |
 
-### 8. Object-Oriented Programming (OOP) - Classes & Encapsulation
-- **Structures**: Value-type data containers with `struct` ([`structures/Program.cs`](structures/Program.cs)).
-- **Classes**: Blueprint fundamentals, reference types, and object instantiation ([`classes/Program.cs`](classes/Program.cs)).
-- **Class Functions (Methods)**: Encapsulating behavior inside classes ([`ClassFunctions/Program.cs`](ClassFunctions/Program.cs)).
-- **Class Functions 2**: Method parameters and object interactions ([`ClassFunctions2/Program.cs`](ClassFunctions2/Program.cs)).
-- **Class Fields**: Member variables, default values, and encapsulation ([`ClassFields/Program.cs`](ClassFields/Program.cs)).
-- **Class Properties & Scope**: Getters, setters, auto-implemented properties, backing fields, and variable scope ([`classVariable&Function'sScope/Program.cs`](classVariable%26Function'sScope/Program.cs)).
-- **ToString() Override**: Overriding `object.ToString()` for custom object representations ([`ClassToStringFuncOverride/Program.cs`](ClassToStringFuncOverride/Program.cs)).
-- **Class Constructors**: Default constructors, parameterized constructors, and constructor chaining with `: this(...)` ([`ClassConstructors/Program.cs`](ClassConstructors/Program.cs)).
-- **Access Modifiers**: Visibility and access control with `public`, `private`, `protected`, and `internal` ([`accessModifiers/Program.cs`](accessModifiers/Program.cs)).
+### 8. OOP – Structs, Classes & Encapsulation
+| Topic | Folder | What's inside |
+|---|---|---|
+| Struct Intro | [`structIntro`](structIntro/Program.cs) | First `struct`: fields, constructor, `this.field = param`, `new` |
+| Structures | [`structures`](structures/Program.cs) | Building a struct from user input and returning it from a function |
+| Classes | [`classes`](classes/Program.cs) | `class` vs `struct` (reference vs value type), multiple constructors, garbage collection |
+| Class Functions | [`ClassFunctions`](ClassFunctions/Program.cs) | Passing an object's fields (or the whole object) into a function in `Program` |
+| Class Functions 2 | [`ClassFunctions2`](ClassFunctions2/Program.cs) | Moving the method **inside** the class: `person.ReturnDetails()` |
+| Class Fields | [`ClassFields`](ClassFields/Program.cs) | `private` fields, getter/setter methods with validation, arrow `=>` methods |
+| Class Properties | [`ClassProperties`](ClassProperties/Program.cs) | Properties with `get` / `set`, `value` keyword, auto-implemented properties |
+| ToString() & Equals() Override | [`ClassToStringFuncOverride`](ClassToStringFuncOverride/Program.cs) | Overriding `object.ToString()` and `Equals()`, first look at `is` / `as` |
+| Class Constructors | [`ClassConstructors`](ClassConstructors/Program.cs) | Default constructor, constructor chaining `: this(...)`, object initializer `new Person { ... }` |
+| Access Modifiers | [`accessModifiers`](accessModifiers/Program.cs) | `public`, `private`, `protected`, `internal`, defaults, `protected internal` / `private protected` |
 
-### 9. Advanced OOP - Inheritance, Polymorphism & Abstraction
-- **Inheritance Basics**: Establishing base/parent and derived/child class hierarchies with `: BaseClass` ([`inheritanceBasics/Program.cs`](inheritanceBasics/Program.cs)).
-- **The Base Keyword**: Calling base constructors (`: base(...)`) and reusing base members (`base.Method()`) ([`baseKeyword/Program.cs`](baseKeyword/Program.cs)).
-- **Virtual & Override**: Runtime method overriding with `virtual` in the base class and `override` in derived classes ([`virtualOverride/Program.cs`](virtualOverride/Program.cs)).
-- **Method Overloading**: Compile-time polymorphism with multiple method signatures differing by parameter count, type, or order ([`methodOverloading/Program.cs`](methodOverloading/Program.cs)).
-- **Polymorphism**: Dynamic dispatch using base class references pointing to derived class objects ([`polymorphism/Program.cs`](polymorphism/Program.cs)).
-- **Abstract Classes & Methods**: Enforcing contracts and blueprints with `abstract class` and `abstract` members ([`abstractClass/Program.cs`](abstractClass/Program.cs)).
-- **Sealed Classes & Method Hiding**: Restricting inheritance/overrides with `sealed` and hiding base methods with `new` ([`sealedAndMethodHiding/Program.cs`](sealedAndMethodHiding/Program.cs)).
-- **Upcasting & Downcasting**: Safe type casting, type inspection with `is`, and non-throwing casting with `as` ([`upcastDowncast/Program.cs`](upcastDowncast/Program.cs)).
-- **Static Members**: Shared class-level state and utility logic using `static` variables, methods, and classes ([`staticMembers/Program.cs`](staticMembers/Program.cs)).
-- **Exercise - Employee Salary Payroll**: Capstone OOP project featuring an abstract `Employee` class, role-specific salary calculations, ToString overrides, and polymorphic collection processing ([`exercise-employeeSalary/Program.cs`](exercise-employeeSalary/Program.cs)).
+### 9. OOP – Inheritance, Polymorphism & Abstraction
+| Topic | Folder | What's inside |
+|---|---|---|
+| Inheritance Basics | [`inheritanceBasics`](inheritanceBasics/Program.cs) | Parent/child classes with `: Animal`, "is-a" vs "has-a", everything inherits from `object` |
+| The `base` Keyword | [`baseKeyword`](baseKeyword/Program.cs) | `: base(...)` constructors, constructor run order, `base.ToString()` |
+| Virtual & Override | [`virtualOverride`](virtualOverride/Program.cs) | `virtual` / `override`, inheritance chains, override vs overload |
+| Method Overloading | [`methodOverloading`](methodOverloading/Program.cs) | Same name, different signature, implicit conversion, overloading vs optional parameters |
+| Polymorphism | [`polymorphism`](polymorphism/Program.cs) | `List<Animal>` holding children, variable type vs real object type |
+| Abstract Classes | [`abstractClass`](abstractClass/Program.cs) | `abstract class` / `abstract` methods with a `Shape` example, abstract vs virtual |
+| Sealed & Method Hiding | [`sealedAndMethodHiding`](sealedAndMethodHiding/Program.cs) | `sealed override`, `sealed class`, hiding with `new` and why it breaks polymorphism |
+| Upcasting & Downcasting | [`upcastDowncast`](upcastDowncast/Program.cs) | Implicit upcast, `(Type)` downcast, `InvalidCastException`, `as`, `is` pattern matching |
+| Static Members | [`staticMembers`](staticMembers/Program.cs) | Static fields/methods, `static class`, `const`, why `Main` needs static functions |
+| Exercise – Employee Payroll | [`exercise-employeeSalary`](exercise-employeeSalary/Program.cs) | Capstone: abstract `Employee`, `Manager` / `Developer` / `Intern`, total and highest pay, counting with `is` |
+
+---
+
+## 🗂️ Other Files
+| File | Purpose |
+|---|---|
+| [`C# Syllabus Sequences.txt`](C%23%20Syllabus%20Sequences.txt) | The learning order this README follows |
+| [`mindmap.png`](mindmap.png) | Visual overview of the topics |
+| `C#Mastery.slnx` | Solution file that loads every project in Visual Studio |
+| `ConsoleApp1/` | Empty Visual Studio template with no notes. Safe to ignore |
+
+---
+
+## 🔜 What's Next
+Possible topics after the OOP chapter:
+- Interfaces (mentioned at the end of [`abstractClass`](abstractClass/Program.cs))
+- Enums
+- Generics
+- LINQ
+- File I/O
+- `async` / `await`

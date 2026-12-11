@@ -53,28 +53,31 @@ namespace inheritanceBasics
         static void Main(string[] args)
         {
 
-            Dog dog = new Dog();
+            Dog dog = new Dog();                // creating instance, its initial value is the default value
             dog.name = "Rex";                   // name and age are not written inside Dog, but they are inherited from Animal
             dog.age = 3;
 
             dog.Eat();                          // inherited from Animal
             dog.Sleep();                        // inherited from Animal
             dog.Bark();                         // Dog's own
+            Console.WriteLine($" the dog's age is {dog.age}");
 
 
-            Cat cat = new Cat();
+            Cat cat = new Cat();                // creating instance, its initial value is the default value
             cat.name = "Tom";
 
             cat.Eat();                          // same Eat() code, written only once in Animal
             cat.Meow();
+            Console.WriteLine($" the dog's age is {cat.age}");         // since we dont set the cat's age, it will be default value
 
-            // cat.Bark();                      // error, Bark() belongs to Dog only, a Cat is not a Dog
+
+
 
 
             // remember when we override ToString() in the Person class? Where did that ToString() come from?
             // every class secretly inherits from the biggest parent called object, so class Animal is really class Animal : object
             // thats why even a plain class like Dog already has ToString() and Equals() without us writing it
-            Console.WriteLine(dog.ToString());              // object's default ToString(), only prints the class name
+            Console.WriteLine(dog);              // object's default ToString(), only prints the class name
         }
 
 

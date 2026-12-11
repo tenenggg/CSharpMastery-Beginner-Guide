@@ -1,49 +1,67 @@
-datatypes
-consoleinputoutput
-operator
-ifelse
-switch
+1. Fundamentals & Console I/O
+DataTypes
+consoleInputOutput
+Operator,remainder, var and co
+
+2. Control Flow & Conditionals
+IfElse
+Switch
 loop
-loop exercise
-tryparse
-numericformating
-exercisetimetable
-exercisefizzbuzz
-verbatimstringliteral
-stringformating
-empty
-stringequalfunction
-stringiteration
-stringisnull
-exerciseprintstringreverse
-exercisepasswordchecker
-conditionaloperator
+loop&if else mini exercise
+
+3. Parsing & Number Formatting
+TryParse Function
+numeric formatting
+exercise-TimeTable
+exercise-fizzbuzz-game
+
+4. Strings & Text Processing
+VerbatimStringLiteral
+stringFormatting
+emptyString
+stringEqualsFunction
+StringIteration(looping)
+StringisNullorEmptyFunc
+exercise-printStringReverse
+exercise-passwordChecker
+conditional operator
+String and Char Notes                          (reference notes)
+Notes of Method on identifier or data type     (reference notes)
+
+5. Arrays & Collections
 arrays
 arraysorting
 reversearray
 arrayclearing
-arrayindexOf	
+arrayindexOf
 list
-dictionary
-exerciseoddandevensplit
-exercisearrayofmultiples
+Dictionary
+exercise-oddEvenNumberSplit
+exercise-arrayOfMultiples
+
+6. Functions & Methods
 Function
-voidFunctions	
+voidFunctions
 returnTypeFunctions
-FunctionParameters
-optionalParameters
+FunctionsParameters
+OptionalParameters
 namedParameters
 outParameters
 outParameter(SIMPLER)
 referenceParameter
 exercise-areaOftriangle
 exercise-sumOfIntArray
+
+7. Exception Handling & Debugging
 exceptionHandling
 tryNcatch
-printErrorMessages
+PrintErrorMessages
 exercise-customTryParse
 Debugging
-Debugging2
+debugging2
+
+8. OOP - Structs, Classes & Encapsulation
+structIntro
 structures
 classes
 ClassFunctions
@@ -53,6 +71,8 @@ ClassProperties
 ClassToStringFuncOverride
 ClassConstructors
 accessModifiers
+
+9. OOP - Inheritance, Polymorphism & Abstraction
 inheritanceBasics
 baseKeyword
 virtualOverride

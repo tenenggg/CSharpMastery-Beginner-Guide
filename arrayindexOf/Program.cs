@@ -29,7 +29,7 @@ namespace arrayindexOf
 
             int position = Array.IndexOf(numbers, searchNum);                                      // Array.IndexOf( array name , value of array searched, start index, end index )                                         
 
-            if (position > 0 &&  position < numbers.Length)                                        // the position could be 0,1,2,3,4,5, if not error 
+            if (position >= 0)                                                                     // the position could be 0,1,2,3,4,5, and -1 means not found, so >= 0 (not > 0, or index 0 would count as invalid)
             {
                 Console.WriteLine($" the position for number {searchNum} is {position+1} ");
             }

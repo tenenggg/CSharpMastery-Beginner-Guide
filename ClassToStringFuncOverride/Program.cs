@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace classVariable_Function_sScope
+namespace ClassToStringFuncOverride
 {
 
     internal class Program
@@ -17,6 +17,11 @@ namespace classVariable_Function_sScope
 
 
 
+            public Person(string name, int age)
+            {
+                Name = name;
+                Age = age;
+            }
 
             public string Name
             {
@@ -46,11 +51,6 @@ namespace classVariable_Function_sScope
 
 
 
-            public Person(string name, int age)
-            {
-                Name = name;
-                Age = age;
-            }
 
 
 
@@ -82,9 +82,11 @@ namespace classVariable_Function_sScope
                 return ($"My name is {Name} and am {Age} years old");
             }
 
+           
+
 
             // Equals(): default compares references (same object in memory), not data.
-            // Overriding it makes two Persons equal when their Name and Age match.
+            // Overriding it makes two Persons equal when their Name and Age match.   (person1)Equals.(person2)
             public override bool Equals(object obj)
             {
 
@@ -97,6 +99,13 @@ namespace classVariable_Function_sScope
 
                 return false;        // not a person, can't be equal
             }
+
+            // Why Equals() looks different from ToString():
+            // Both are overrides from the base class `object`, so the method signature must match the original exactly.
+            // ToString() takes no parameters, it just uses this object's own Name/Age, so there's nothing to check or convert.
+            // Equals(object obj) takes a parameter of type `object`, which can be ANYTHING (a Person, a string, an int...),
+            // so we must first check if it's really a Person (`is`), then treat it as a Person (`as`) to access .Name and .Age.
+            // Note: `as` doesn't create a new instance, it's the same object in memory, just viewed as a Person.
         }
 
 
@@ -107,13 +116,15 @@ namespace classVariable_Function_sScope
         {
 
             Person person = new Person("Aba", 33);
-            Person test = new Person("Aba", 33);
+            Person person2 = new Person("Aba", 33);
 
-            Console.WriteLine(person);                          // WriteLine calls our overridden ToString() automatically
+            Console.WriteLine(person);                          // WriteLine calls our overridden ToString() automatically,
+                                                                // originally it will shows "ClassToStringFuncOverride.Program+Person" 
+                                                                // but we already override that default function
 
 
 
-            if (person.Equals(test))                            // calls our overridden Equals(): compares Name and Age
+            if (person.Equals(person2))                            // calls our overridden Equals(): compares Name and Age
             {
                 Console.WriteLine("same");
             }

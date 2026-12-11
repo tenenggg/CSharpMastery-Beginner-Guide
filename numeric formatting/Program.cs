@@ -45,7 +45,7 @@ namespace numeric_formatting
             Console.WriteLine(value2.ToString("C"));                          // another way but using string function/method , C is currency
             Console.WriteLine(value.ToString("C"));                           // it will detect your region by your UTC date and give the currency format from there which is RM
             Console.WriteLine(value.ToString("C0"));                          // 0 dec place
-            Console.WriteLine(value.ToString("C0"));                          // 1 dec place
+            Console.WriteLine(value.ToString("C1"));                          // 1 dec place
             Console.WriteLine(value.ToString("C2"));                          // 2 dec place 
 
             Console.WriteLine("\n");

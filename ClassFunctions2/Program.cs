@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ClassFunctions
+namespace ClassFunctions2
 {
     internal class Program
     {
