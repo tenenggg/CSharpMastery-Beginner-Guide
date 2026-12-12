@@ -116,5 +116,35 @@ namespace classes
 
         // struct = value type (the object's value itself is copied on assignment), good for small simple data like a point or coordinate
         // class = reference type (the object's reference is copied on assignment), supports inheritance, good for bigger or more complex objects
+
+
+
+
+        // Person person = new Person();
+
+        // Person    (left)     -> which buttons you can press, what classes members u can used, what the thing really is
+        // person()  (right)    -> who answers, what classes members will be the result
+
+        /*
+
+        1. Animal animal = new Dog(); ✅
+           You can use Animal's members, and they run Dog's version. One catch: that's only for virtual/override methods. 
+           A non-virtual method like Move() still gives "Animal moves" which is the animal's method.
+
+        2. Dog animal = new Dog(); ✅
+           You can use Dog's members, and they run Dog's version.
+
+        3. Animal animal = new Animal(); ✅
+           You can use Animal's members, and they run Animal's version.
+
+        4. Dog animal = new Animal(); ❌ Compile error.
+           This one never runs. The remote has Dog buttons, but the real thing is just a plain Animal.
+           If you pressed a Dog-only button like Bark(), nothing could answer, so C# blocks it from the start.
+
+        */
+
+
+
+
     }
 }

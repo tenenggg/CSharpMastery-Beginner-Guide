@@ -73,21 +73,7 @@ namespace sealedAndMethodHiding
                                                             // (even if Dog had fields, they'd just get default values: 0, null, false)
             Animal animal = new Dog();                      // same kind of object (a full Dog), one held in a Dog variable, one in an Animal variable
 
-            // Left side (Animal animal): the variable type. "Make a variable named animal that can refer to any Animal (or child of Animal)."
-            //                            since Animal is a class, the variable holds a REFERENCE to the object, not the object itself
-            // Right side (new Dog())   : creates a Dog object on the heap using Dog's constructor
-
-            // the variable type decides what you can CALL (compile time)
-            // the object type decides which OVERRIDE runs (runtime)
-
-            // Dog dog = new Dog();      : can call Animal + Dog members
-            // Animal a = new Dog();     : can only call Animal members, BUT:
-            //                             - virtual/override methods still run Dog's version  (a.Speak() -> woof)
-            //                             - hidden (new) methods run Animal's version         (a.Move()  -> Animal moves)
-            //                             - the Dog stuff is still there, just not visible; cast back to reach it:
-            //                               ((Dog)a).Move()  -> Dog runs
-            
-            // members = everything belongs to a class
+           
 
 
             // override : the REAL object decides
@@ -96,7 +82,8 @@ namespace sealedAndMethodHiding
 
             // hiding : the VARIABLE type decides
             Console.WriteLine(dog.Move());                  // Dog runs
-            Console.WriteLine(animal.Move());               // Animal moves   <- this is the trap, the Dog's version is ignored
+            Console.WriteLine(animal.Move());               // Animal moves   <- this is the trap, the Dog's version is ignored,
+                                                            // see classes file for more details notes on format of Animal animal = new Dog()
 
             Puppy puppy = new Puppy();
             Console.WriteLine(puppy.Speak());               // woof, inherited from Dog
