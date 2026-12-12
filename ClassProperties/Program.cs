@@ -8,11 +8,6 @@ namespace ClassProperties
 {
 
 
-    // ===== ENCAPSULATION, the C# way =====
-    // this is the SAME encapsulation as ClassFields (private field + controlled access)
-    // but instead of writing SetName()/getName() methods ourselves, we use a property
-    // the field is still private and hidden, the property is the "gate" that checks the value before letting it in
-    
     // Properties are the easier way to implement get/set.
     // You make a private field (name, age) and expose it through a public property method
     // and that property will call the get set which calls the fields
