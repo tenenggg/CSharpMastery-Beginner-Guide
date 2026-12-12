@@ -125,4 +125,22 @@ namespace accessModifiers
 
         // good habit : start with private, only open up what really needs to be opened
     }
+
+
+    // Encapsulation: Hide internal data with access modifiers (`private`) and expose controlled access via properties (`get`/`set`) and methods.
+    // keywords     : private, protected, internal
+
+    // Inheritance:   Child (`: Parent`) inherits accessible members (fields, properties, methods), NOT constructors; uses `: base(...)` to run Parent's constructor first.
+    // keywords   :   : base(x, y) 
+
+    // Polymorphism:  "Many forms" -> same call, different behavior:
+    //                1) Runtime (`virtual`/`override`): runs the actual object's method at runtime.
+    //                2) Compile-time (Overloading): same method name, different parameters; compiler picks the match before runtime.
+    // keywords    :   virtual, override
+
+    // Abstract    :  A class too general to exist alone (`abstract class Shape`), it only exists to be inherited; cannot `new` it(creating an instances of it).
+    //                Can have abstract methods (no body, child MUST `override`), normal methods, fields, properties, constructors.
+    //                Use abstract method when the parent can't write the body (needs child's fields), virtual when it has a sensible default.
+    //                Can still be used as a variable type -> `List<Shape>` holds Circle, Rectangle (polymorphism).
+    // keywords    :  abstract, override
 }

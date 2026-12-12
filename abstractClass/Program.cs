@@ -89,17 +89,21 @@ namespace abstractClass
         static void Main(string[] args)
         {
 
-            // Shape shape = new Shape("test");         // error, cannot create an object of an abstract class
+            // Shape shape = new Shape("test");         // error, cannot create an object of an abstract class, since abtract is only 
 
-            Circle circle = new Circle(5);
+            Circle circle = new Circle(5);              // dont need to insert name, because at class already inserted, only radius
             Rectangle rectangle = new Rectangle(4, 6);
 
             circle.Describe();
             rectangle.Describe();
-
+            Console.WriteLine();
 
             // but you CAN use the abstract class as a variable type, thats polymorphism again
-            List<Shape> shapes = new List<Shape> { new Circle(1), new Rectangle(2, 3), new Circle(2.5) };
+            List<Shape> shapes = new List<Shape> { 
+                new Circle(1), 
+                new Rectangle(2, 3), 
+                new Circle(2.5) 
+            };
 
             double totalArea = 0;
             foreach (Shape shape in shapes)
@@ -112,14 +116,29 @@ namespace abstractClass
         }
 
 
-        // abstract vs virtual :
-        // virtual   = has a default body, the child MAY override it
-        // abstract  = no body at all, the child MUST override it
-
-        // abstract class can have : abstract methods, normal methods, fields, properties, constructors
-        // if a child doesnt override every abstract method, then that child must be marked abstract too
-
-        // use it when : the parent is just an idea, and you want to force every child to follow the same "contract"
-        // (next topic after this is usually interface, which is like an abstract class with only the contract and no code)
+        // ============================================================
+        // WHY ABSTRACT METHOD, AND NOT A NORMAL OR VIRTUAL METHOD?
+        // ============================================================
+        //
+        // 1. why not a normal method?
+        // a normal method in the parent gets inherited and the child can use it, but for Area() the parent cant do the real math,
+        // because calculating area needs the child's fields (radius, width, height), and the parent cant see them
+        // the parent only knows its own fields (name), and putting radius in Shape makes no sense because a rectangle has no radius
+        //
+        // 2. why not a virtual method then? (like MakeSound in Animal, go see file virtualOverride)
+        // MakeSound() only uses the parent's field (name), so the parent CAN write a real body -> virtual, child MAY override
+        // Area() needs the child's fields, so the parent CANT write a real body -> abstract, child MUST override
+        // if we forced Area() to be virtual, the body would need a made-up value (return 0), and if a child forgets to override it,
+        // it silently gives area = 0, no error, and the results are wrong
+        //
+        // 3. so abstract it is
+        // the parent just declares "every shape has Area()" with no body, and each child overrides it with the real math using its own fields
+        // the compiler FORCES every child to override it, so we cant forget
+        // Describe() in the parent can still call Area(), and at runtime it runs the child's version
+        //
+        // SUMMARY :
+        // normal   = same logic for every child, parent writes it once (e.g. Describe)
+        // virtual  = parent has a sensible default (uses parent's fields), child MAY override (e.g. MakeSound)
+        // abstract = parent cant write it (needs child's fields), child MUST override (e.g. Area, Perimeter)
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -26,7 +27,7 @@ namespace sealedAndMethodHiding
 
         class Dog : Animal
         {
-            // sealed override : this Dog overrides it, but nobody below Dog is allowed to override it again
+            // sealed override : this Dog overrides it, but nobody below Dog is allowed to override it again, but below animal still can
             public sealed override string Speak()
             {
                 return "woof";
@@ -67,8 +68,27 @@ namespace sealedAndMethodHiding
         static void Main(string[] args)
         {
 
-            Dog dog = new Dog();
-            Animal animal = new Dog();                      // same kind of object, but one is held in a Dog variable and one in an Animal variable
+            Dog dog = new Dog();                            // Dog has no constructor written, so the compiler adds a hidden
+                                                            // parameterless one: public Dog() : base() { }  (calls Animal's too)
+                                                            // (even if Dog had fields, they'd just get default values: 0, null, false)
+            Animal animal = new Dog();                      // same kind of object (a full Dog), one held in a Dog variable, one in an Animal variable
+
+            // Left side (Animal animal): the variable type. "Make a variable named animal that can refer to any Animal (or child of Animal)."
+            //                            since Animal is a class, the variable holds a REFERENCE to the object, not the object itself
+            // Right side (new Dog())   : creates a Dog object on the heap using Dog's constructor
+
+            // the variable type decides what you can CALL (compile time)
+            // the object type decides which OVERRIDE runs (runtime)
+
+            // Dog dog = new Dog();      : can call Animal + Dog members
+            // Animal a = new Dog();     : can only call Animal members, BUT:
+            //                             - virtual/override methods still run Dog's version  (a.Speak() -> woof)
+            //                             - hidden (new) methods run Animal's version         (a.Move()  -> Animal moves)
+            //                             - the Dog stuff is still there, just not visible; cast back to reach it:
+            //                               ((Dog)a).Move()  -> Dog runs
+            
+            // members = everything belongs to a class
+
 
             // override : the REAL object decides
             Console.WriteLine(dog.Speak());                 // woof
