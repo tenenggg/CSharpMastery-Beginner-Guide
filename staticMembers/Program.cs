@@ -54,7 +54,8 @@ namespace staticMembers
         static void Main(string[] args)
         {
 
-            Console.WriteLine(Student.totalStudents);               // 0, use ClassName.member for static, not the object name
+            Console.WriteLine(Student.totalStudents);               // 0, use ClassName.member for static,
+                                                                    // dont need to create an instance or object to use 
 
             Student s1 = new Student("Aba");
             Student s2 = new Student("Imam");
@@ -63,7 +64,7 @@ namespace staticMembers
             s1.Introduce();                                         // instance : use the object
             s2.Introduce();
             s3.Introduce();
-            Student.PrintTotal();                                   // static   : use the class name -> 3
+            Student.PrintTotal();                                   // static   : use the class name, again its static so no need for object
 
             // s1.totalStudents                                     // error, you cant reach static through an object
 
@@ -84,5 +85,23 @@ namespace staticMembers
 
         // there is also a static constructor (static Student() { }), it runs once automatically before the class is first used
         // used for setting up static fields that need more than a simple value, no access modifier and no parameters allowed
+
+
+
+
+
+        // RULE OF THUMB, to what kinda of method and class to use :
+
+        // return type (int, string...) -> caller needs a value back (calculate / get something)
+        // void                         -> just DO something, nothing to return (print, save, change a field)
+        
+        // instance method -> uses THIS object's own data (name, age), result depends on which object
+        // static method   -> doesnt need any object, only uses parameters or shared static data
+        //                    quick test : would it work the same no matter which object called it? -> static
+        
+        // static class    -> just a toolbox of helpers, never need to "new" it (Math, Console, MathHelper)
+        
+        // return/void and static/instance are separate choices, any combo is fine :
+        //   int GetAge()  |  void Introduce()  |  static int Square(int n)  |  static void PrintTotal()
     }
 }

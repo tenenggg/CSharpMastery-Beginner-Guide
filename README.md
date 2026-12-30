@@ -7,7 +7,7 @@ These are my personal way of studying C#, by writing clean codes and detailed no
     <img src="mindmap.png" alt="C# Mastery Mind Map" width="100%" />
   </a>
   <br>
-  <sub>🔍 <em>Tip: Click the mind map to view and zoom in full resolution. The mind map covers parts 1 to 8 up to <code>ToString()</code> override. Parts 8 (constructors, access modifiers) and 9 are listed below only.</em></sub>
+  <sub>🔍 <em>Tip: Click the mind map to view and zoom in full resolution. The mind map shows the main topics up to <code>ToString()</code> override. Control flow, number formatting, constructors, access modifiers and all of part 9 are only listed below.</em></sub>
 </p>
 
 ## Overview
@@ -131,18 +131,18 @@ All projects target **.NET Framework 4.8.1** and use the classic (non-SDK) `.csp
 |---|---|---|
 | Struct Intro | [`structIntro`](structIntro/Program.cs) | First `struct`: fields, constructor, `this.field = param`, `new` |
 | Structures | [`structures`](structures/Program.cs) | Building a struct from user input and returning it from a function |
-| Classes | [`classes`](classes/Program.cs) | `class` vs `struct` (reference vs value type), multiple constructors, garbage collection |
+| Classes | [`classes`](classes/Program.cs) | `class` vs `struct` (reference vs value type), multiple constructors, garbage collection, and what the left and right side of `Animal animal = new Dog()` each decide (4 combinations; easier to follow after section 9) |
 | Class Functions | [`ClassFunctions`](ClassFunctions/Program.cs) | Passing an object's fields (or the whole object) into a function in `Program` |
 | Class Functions 2 | [`ClassFunctions2`](ClassFunctions2/Program.cs) | Moving the method **inside** the class: `person.ReturnDetails()` |
 | Class Fields | [`ClassFields`](ClassFields/Program.cs) | 🔒 **Encapsulation** part 1: `private` fields, getter/setter methods with validation, arrow `=>` methods |
 | Class Properties | [`ClassProperties`](ClassProperties/Program.cs) | 🔒 **Encapsulation** part 2: properties with `get` / `set`, `value` keyword, auto-implemented properties, `private set`, `readonly` |
 | ToString() & Equals() Override | [`ClassToStringFuncOverride`](ClassToStringFuncOverride/Program.cs) | Overriding `object.ToString()` and `Equals()`, first look at `is` / `as` |
 | Class Constructors | [`ClassConstructors`](ClassConstructors/Program.cs) | Default constructor, constructor chaining `: this(...)`, object initializer `new Person { ... }` |
-| Access Modifiers | [`accessModifiers`](accessModifiers/Program.cs) | 🔒 **Encapsulation** part 3: `public`, `private`, `protected`, `internal`, defaults, plus a recap of the 4 OOP pillars |
+| Access Modifiers | [`accessModifiers`](accessModifiers/Program.cs) | 🔒 **Encapsulation** part 3: `public`, `private`, `protected`, `internal`, combined modifiers, defaults, plus a cheat sheet of the 4 OOP pillars with their keywords |
 
 ### 9. OOP – Inheritance, Polymorphism & Abstraction
 
-> 🏛️ **The 4 pillars of OOP:** Encapsulation (section 8) · Inheritance (`inheritanceBasics`, `baseKeyword`) · Polymorphism (`virtualOverride`, `polymorphism`, `methodOverloading`) · Abstraction (`abstractClass`, interfaces next)
+> 🏛️ **The 4 pillars of OOP:** Encapsulation (section 8) · Inheritance (`inheritanceBasics`, `baseKeyword`) · Polymorphism (`virtualOverride`, `polymorphism`, `methodOverloading`) · Abstraction (`abstractClass`)
 
 | Topic | Folder | What's inside |
 |---|---|---|
@@ -151,10 +151,10 @@ All projects target **.NET Framework 4.8.1** and use the classic (non-SDK) `.csp
 | Virtual & Override | [`virtualOverride`](virtualOverride/Program.cs) | `virtual` / `override`, inheritance chains, override vs overload |
 | Method Overloading | [`methodOverloading`](methodOverloading/Program.cs) | Same name, different signature, implicit conversion, overloading vs optional parameters |
 | Polymorphism | [`polymorphism`](polymorphism/Program.cs) | `List<Animal>` holding children, variable type vs real object type |
-| Abstract Classes | [`abstractClass`](abstractClass/Program.cs) | `abstract class` / `abstract` methods with a `Shape` example, abstract vs virtual |
-| Sealed & Method Hiding | [`sealedAndMethodHiding`](sealedAndMethodHiding/Program.cs) | `sealed override`, `sealed class`, hiding with `new` and why it breaks polymorphism |
-| Upcasting & Downcasting | [`upcastDowncast`](upcastDowncast/Program.cs) | Implicit upcast, `(Type)` downcast, `InvalidCastException`, `as`, `is` pattern matching |
-| Static Members | [`staticMembers`](staticMembers/Program.cs) | Static fields/methods, `static class`, `const`, why `Main` needs static functions |
+| Abstract Classes | [`abstractClass`](abstractClass/Program.cs) | `abstract class` / `abstract` methods with a `Shape` example, `List<Shape>`, and when to use a normal vs `virtual` vs `abstract` method |
+| Sealed & Method Hiding | [`sealedAndMethodHiding`](sealedAndMethodHiding/Program.cs) | `sealed override`, `sealed class`, hiding with `new` and why it breaks polymorphism, the hidden default constructor |
+| Upcasting & Downcasting | [`upcastDowncast`](upcastDowncast/Program.cs) | Why casting never creates a new object, implicit upcast, `(Type)` downcast, `InvalidCastException`, `as`, `is` pattern matching, upcast vs downcast summary |
+| Static Members | [`staticMembers`](staticMembers/Program.cs) | Static fields/methods, `static class`, `const`, why `Main` needs static functions, rule of thumb for `void` vs return type and static vs instance |
 | Exercise – Employee Payroll | [`exercise-employeeSalary`](exercise-employeeSalary/Program.cs) | Capstone: abstract `Employee`, `Manager` / `Developer` / `Intern`, total and highest pay, counting with `is` |
 
 ---
@@ -164,14 +164,14 @@ All projects target **.NET Framework 4.8.1** and use the classic (non-SDK) `.csp
 |---|---|
 | [`C# Syllabus Sequences.txt`](C%23%20Syllabus%20Sequences.txt) | The learning order this README follows |
 | [`mindmap.png`](mindmap.png) | Visual overview of the topics |
-| `C#Mastery.slnx` | Solution file that loads every project in Visual Studio |
-| `ConsoleApp1/` | Empty Visual Studio template with no notes. Safe to ignore |
+| `C#Mastery.slnx` | Solution file that loads every topic project in Visual Studio |
+| `ConsoleApp1/` | Empty Visual Studio template with no notes, not part of the solution. Safe to ignore |
 
 ---
 
 ## 🔜 What's Next
 Possible topics after the OOP chapter:
-- Interfaces (mentioned at the end of [`abstractClass`](abstractClass/Program.cs))
+- Interfaces (the natural next step after [`abstractClass`](abstractClass/Program.cs))
 - Enums
 - Generics
 - LINQ

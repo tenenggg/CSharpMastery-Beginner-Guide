@@ -103,7 +103,7 @@ namespace exercise_employeeSalary
 
 
             double totalPayroll = 0;
-            Employee highest = employees[0];
+            Employee highest = employees[0];                       // intialize the highest value at first index
             int managerCount = 0;
 
             foreach (Employee employee in employees)
@@ -112,7 +112,7 @@ namespace exercise_employeeSalary
 
                 totalPayroll += employee.CalculateSalary();
 
-                if (employee.CalculateSalary() > highest.CalculateSalary())
+                if (employee.CalculateSalary() > highest.CalculateSalary())        // if the current employee salary is higher than current highest, make it the highest
                 {
                     highest = employee;
                 }
